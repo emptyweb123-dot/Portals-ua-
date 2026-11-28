@@ -15,13 +15,10 @@ export default function App() {
         <nav className="top-actions" aria-label="Навігація">
           <button disabled aria-label="Створити допис"><Icon name="create" /></button>
           <button disabled aria-label="Сповіщення"><Icon name="bell" /></button>
-          <button className="top-profile" disabled aria-label="Профіль"><img src="./icons/murchо-192.png" alt="" /></button>
+          <button className="top-profile" disabled aria-label="Профіль"><Icon name="profile" /></button>
         </nav>
       </header>
-      <div className="feed-search">
-        <span className="search-mark" aria-hidden="true">Т</span>
-        <span>Пошук у МурЧо</span>
-      </div>
+      <div className="feed-search">Пошук</div>
       {menuOpen && (
         <div className="drawer-layer">
           <button className="drawer-backdrop" aria-label="Закрити меню" onClick={() => setMenuOpen(false)} />
