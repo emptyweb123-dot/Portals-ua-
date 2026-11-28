@@ -22,7 +22,7 @@ button:disabled, input:disabled { opacity: 1; }
   min-height: 100dvh;
   max-width: 33rem;
   margin-inline: auto;
-  padding: .7rem .625rem 0;
+  padding: .7rem .625rem 5rem;
   background: #15161c;
 }
 
@@ -133,10 +133,16 @@ button:disabled, input:disabled { opacity: 1; }
 }
 
 .navigation {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-width: 33rem;
+  margin: 0 auto;
+  padding: .75rem .625rem max(.5rem, env(safe-area-inset-bottom));
+  background: #15161c;
   border-top: 1px solid #30313a;
-  margin-top: 1.125rem;
-  padding: .75rem 0 .5rem;
-  padding-bottom: max(.5rem, env(safe-area-inset-bottom));
 }
 .navigation ul { display: flex; justify-content: space-between; gap: .125rem; }
 .navigation :is(a, button) {
