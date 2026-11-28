@@ -112,22 +112,7 @@ button:disabled { opacity: 1; }
   text-decoration: none;
 }
 .side-menu a[aria-current] { background: #292b31; color: #fff; }
-.menu-expand {
-  display: flex;
-  align-items: center;
-  gap: .8rem;
-  width: 100%;
-  min-height: 3rem;
-  padding: 0 .75rem;
-  border: 0;
-  border-radius: .25rem;
-  background: transparent;
-  color: #dedee4;
-  text-align: left;
-  font-size: .95rem;
-}
-.menu-expand .icon { width: 1.35rem; height: 1.35rem; }
-.menu-publications {
+.menu-section {
   margin: .65rem 0;
   padding: .65rem 0;
   border-top: 1px solid #292b32;

@@ -5,6 +5,7 @@ import './home.css'
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [publicationsOpen, setPublicationsOpen] = useState(false)
+  const [entertainmentOpen, setEntertainmentOpen] = useState(false)
   const [category, setCategory] = useState('Стрічка дописів')
 
   return (
@@ -26,10 +27,7 @@ export default function App() {
           <button className="drawer-backdrop" aria-label="Закрити меню" onClick={() => setMenuOpen(false)} />
           <nav className="side-menu" aria-label="Основне меню">
             <a href="./" aria-current="page"><Icon name="home" />Головна</a>
-            <a href="#popular"><Icon name="game" />Популярне</a>
-            <a href="#games"><Icon name="brain" />Вікторини та ігри</a>
-            <a href="#movies"><Icon name="film" />Кіно</a>
-            <section className="menu-publications">
+            <section className="menu-section">
               <button className="menu-section-title" aria-expanded={publicationsOpen} onClick={() => setPublicationsOpen(!publicationsOpen)}>
                 Публікації<span className={publicationsOpen ? 'chevron is-open' : 'chevron'} />
               </button>
@@ -41,7 +39,18 @@ export default function App() {
                 </div>
               )}
             </section>
-            <a href="#chats"><Icon name="messages" />Спілкування</a>
+            <section className="menu-section">
+              <button className="menu-section-title" aria-expanded={entertainmentOpen} onClick={() => setEntertainmentOpen(!entertainmentOpen)}>
+                Розваги<span className={entertainmentOpen ? 'chevron is-open' : 'chevron'} />
+              </button>
+              {entertainmentOpen && (
+                <div className="menu-subitems">
+                  {['Квізи', 'Тести'].map((item) => (
+                    <button key={item} onClick={() => { setCategory(item); setMenuOpen(false) }}>{item}</button>
+                  ))}
+                </div>
+              )}
+            </section>
           </nav>
         </div>
       )}
