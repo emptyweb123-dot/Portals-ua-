@@ -22,21 +22,19 @@
       <section class="quiz-card" aria-labelledby="question-text">
         <div class="quiz-progress-label"><span>Питання ${current + 1} з ${config.questions.length}</span><span>${progress}%</span></div>
         <div class="quiz-progress" role="progressbar" aria-label="Прогрес тесту" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div>
-        <h3 class="question" id="question-text">${question.text}</h3>
+        <h3 class="question" id="question-text" tabindex="-1">${question.text}</h3>
         <div class="answers" role="group" aria-label="Варіанти відповіді">${question.answers.map((answer, index) => `<button class="answer-option" type="button" aria-pressed="${selected[current] === index}" data-answer="${index}">${answer}</button>`).join('')}</div>
-        <div class="quiz-controls"><button type="button" data-action="back" ${current === 0 ? 'disabled' : ''}>Назад</button><button type="button" data-action="next" ${selected[current] === null ? 'disabled' : ''}>${current === config.questions.length - 1 ? 'Побачити результат' : 'Далі'}</button></div>
       </section>`
     root.querySelectorAll('[data-answer]').forEach((button) => button.addEventListener('click', () => {
       selected[current] = Number(button.dataset.answer)
+      if (current === config.questions.length - 1) {
+        renderResult()
+        return
+      }
+      current += 1
       renderQuestion()
-      root.querySelector(`[data-answer="${selected[current]}"]`).focus()
+      root.querySelector('#question-text').focus()
     }))
-    root.querySelector('[data-action="back"]').addEventListener('click', () => { if (current > 0) { current -= 1; renderQuestion() } })
-    root.querySelector('[data-action="next"]').addEventListener('click', () => {
-      if (selected[current] === null) return
-      if (current === config.questions.length - 1) renderResult()
-      else { current += 1; renderQuestion() }
-    })
   }
 
   function renderResult() {
