@@ -11,7 +11,7 @@ export default function App() {
         <button className="menu-button" aria-label="Відкрити меню" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           <span></span><span></span><span></span>
         </button>
-        <h1 className="brand">ТУСІВКА</h1>
+        <h1 className="brand"><span>Мур</span><span>Чо</span></h1>
         <nav className="top-actions" aria-label="Навігація">
           <button disabled aria-label="Створити допис"><Icon name="create" /></button>
           <button disabled aria-label="Сповіщення"><Icon name="bell" /></button>

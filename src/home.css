@@ -45,12 +45,15 @@ button:disabled { opacity: 1; }
 .menu-button span { width: 1.35rem; height: 2px; border-radius: 2px; background: #e6e5eb; }
 
 .brand {
-  color: #65a9ff;
+  display: flex;
+  gap: .12em;
   font-size: 1.55rem;
   line-height: 1;
   font-weight: 800;
   letter-spacing: -.04em;
 }
+.brand span:first-child { color: #65a9ff; }
+.brand span:last-child { color: #f2cf55; }
 
 .top-actions {
   display: flex;
