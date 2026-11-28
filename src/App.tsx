@@ -6,7 +6,6 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [publicationsOpen, setPublicationsOpen] = useState(false)
   const [entertainmentOpen, setEntertainmentOpen] = useState(false)
-  const [category, setCategory] = useState('Стрічка дописів')
 
   return (
     <div className="portal">
@@ -34,7 +33,7 @@ export default function App() {
               {publicationsOpen && (
                 <div className="menu-subitems">
                   {['Наука', 'Тварини'].map((item) => (
-                    <button key={item} onClick={() => { setCategory(item); setMenuOpen(false) }}>{item}</button>
+                    <a key={item} href={item === 'Тести' ? './tests/' : './quizzes/'}>{item}</a>
                   ))}
                 </div>
               )}
@@ -46,7 +45,7 @@ export default function App() {
               {entertainmentOpen && (
                 <div className="menu-subitems">
                   {['Квізи', 'Тести'].map((item) => (
-                    <button key={item} onClick={() => { setCategory(item); setMenuOpen(false) }}>{item}</button>
+                    <a key={item} href={item === 'Тести' ? './tests/' : './quizzes/'}>{item}</a>
                   ))}
                 </div>
               )}
@@ -54,7 +53,7 @@ export default function App() {
           </nav>
         </div>
       )}
-      <main aria-label={category}></main>
+      <main aria-label="Стрічка дописів"></main>
     </div>
   )
 }

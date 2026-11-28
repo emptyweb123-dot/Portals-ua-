@@ -150,7 +150,7 @@ button:disabled { opacity: 1; }
   gap: .15rem;
   padding: .1rem 0 .35rem 2.7rem;
 }
-.menu-subitems button {
+.menu-subitems a {
   min-height: 2.75rem;
   border: 0;
   border-radius: .25rem;
@@ -160,6 +160,7 @@ button:disabled { opacity: 1; }
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
+  text-decoration: none;
 }
-.menu-subitems button:active { background: #292b31; color: #fff; }
+.menu-subitems a:active { background: #292b31; color: #fff; }
 .side-menu .icon { width: 1.35rem; height: 1.35rem; }
