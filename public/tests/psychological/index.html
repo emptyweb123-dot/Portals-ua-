@@ -15,15 +15,14 @@
     body { min-height: 100vh; margin: 0; }
     main { max-width: 42rem; margin: 0 auto; padding: calc(var(--app-header-height) + .75rem) .75rem 1rem; }
     h2 { margin: 0 0 1rem; font-size: 1.2rem; }
-    .test-links { display: grid; gap: .75rem; }
-    .test-card { display: flex; flex-direction: column; justify-content: center; gap: .6rem; min-height: 9rem; padding: 1.25rem; border-radius: 1.1rem; color: #f5f3fa; text-decoration: none; }
-    .test-card strong { font-size: 1.3rem; }
-    .test-card span { color: #d1cfda; font-size: 1rem; }
-    .iq { background: #34314f; } .psychological { background: #203b42; }
+    .test-links { display: grid; gap: 0; }
+    .test-card { display: flex; flex-direction: column; justify-content: center; gap: .3rem; min-height: 4.5rem; padding: .7rem .5rem; border-bottom: 1px solid #292b32; border-radius: 0; background: transparent; color: #dedee4; text-decoration: none; }
+    .test-card strong { font-size: 1rem; }
+    .test-card span { color: #aeb4bd; font-size: .875rem; }
+    .test-card:active { background: #292b31; }
     .drawer-layer { display: none; }
     .drawer-layer.is-open { display: block; }
     .placeholder { color: #bfc3cc; }
-    @media (min-width: 32rem) { .test-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
