@@ -37,23 +37,23 @@
   function renderSetup() {
     root.innerHTML = `
       <section class="duo-card">
-        <div class="duo-field">
-          <label for="first-player">Хто відповідатиме першим?</label>
-          <select id="first-player">
-            <option value="">Оберіть учасника</option>
-            <option value="boy">Хлопець</option>
-            <option value="girl">Дівчина</option>
-          </select>
+        <div class="duo-field" role="group" aria-label="Хто відповідатиме першим?">
+          <span class="duo-field-label">Хто відповідатиме першим?</span>
+          <div class="duo-player-options">
+            <button class="duo-player-choice" type="button" data-player="boy" aria-pressed="false">Хлопець</button>
+            <button class="duo-player-choice" type="button" data-player="girl" aria-pressed="false">Дівчина</button>
+          </div>
         </div>
         <button class="duo-primary" type="button" id="start-first" hidden>Почати тест</button>
       </section>`
-    const selector = root.querySelector('#first-player')
     const start = root.querySelector('#start-first')
-    start.hidden = !selector.value
-    selector.addEventListener('change', () => { start.hidden = !selector.value })
+    root.querySelectorAll('[data-player]').forEach((button) => button.addEventListener('click', () => {
+      firstPlayer = button.dataset.player
+      root.querySelectorAll('[data-player]').forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)))
+      start.hidden = false
+    }))
     start.addEventListener('click', () => {
-      if (!selector.value) return
-      firstPlayer = selector.value
+      if (!firstPlayer) return
       playerOrder.splice(0, playerOrder.length, firstPlayer, firstPlayer === 'boy' ? 'girl' : 'boy')
       turn = 0
       questionIndex = 0
