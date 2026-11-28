@@ -13,15 +13,19 @@ button:disabled { opacity: 1; }
 .portal {
   min-height: 100vh;
   min-height: 100dvh;
+  padding-top: 3.5rem;
   max-width: 33rem;
   margin-inline: auto;
   background: #111216;
 }
 
 .top-navigation {
-  position: sticky;
+  position: fixed;
   z-index: 10;
   top: 0;
+  left: 50%;
+  width: min(100%, 33rem);
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: .6rem;
