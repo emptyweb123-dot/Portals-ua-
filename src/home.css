@@ -112,11 +112,13 @@ button:disabled { opacity: 1; }
   text-decoration: none;
 }
 .side-menu a[aria-current] { background: #292b31; color: #fff; }
+.side-menu > a,
 .menu-section {
-  margin: .65rem 0;
-  padding: .65rem 0;
-  border-top: 1px solid #292b32;
   border-bottom: 1px solid #292b32;
+}
+.menu-section:first-of-type { border-top: 1px solid #292b32; }
+.menu-section {
+  padding: .35rem 0;
 }
 .menu-section-title {
   display: flex;
@@ -149,14 +151,15 @@ button:disabled { opacity: 1; }
   padding: .1rem 0 .35rem 2.7rem;
 }
 .menu-subitems button {
-  min-height: 2.55rem;
+  min-height: 2.75rem;
   border: 0;
   border-radius: .25rem;
   background: transparent;
   color: #bfc3cc;
   text-align: left;
   font: inherit;
-  font-size: .9rem;
+  font-size: 1rem;
+  font-weight: 600;
 }
 .menu-subitems button:active { background: #292b31; color: #fff; }
 .side-menu .icon { width: 1.35rem; height: 1.35rem; }
