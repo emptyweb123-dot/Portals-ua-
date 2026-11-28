@@ -4,6 +4,8 @@ import './home.css'
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [publicationsOpen, setPublicationsOpen] = useState(false)
+  const [category, setCategory] = useState('Стрічка дописів')
 
   return (
     <div className="portal">
@@ -27,12 +29,21 @@ export default function App() {
             <a href="#popular"><Icon name="game" />Популярне</a>
             <a href="#games"><Icon name="brain" />Вікторини та ігри</a>
             <a href="#movies"><Icon name="film" />Кіно</a>
-            <a href="./articles/"><Icon name="messages" />Статті</a>
+            <button className="menu-expand" aria-expanded={publicationsOpen} onClick={() => setPublicationsOpen(!publicationsOpen)}>
+              <Icon name="messages" />Публікації<span className={publicationsOpen ? 'chevron is-open' : 'chevron'} />
+            </button>
+            {publicationsOpen && (
+              <div className="menu-subitems">
+                {['Наука', 'Тварини'].map((item) => (
+                  <button key={item} onClick={() => { setCategory(item); setMenuOpen(false) }}>{item}</button>
+                ))}
+              </div>
+            )}
             <a href="#chats"><Icon name="messages" />Спілкування</a>
           </nav>
         </div>
       )}
-      <main aria-label="Стрічка дописів"></main>
+      <main aria-label={category}></main>
     </div>
   )
 }

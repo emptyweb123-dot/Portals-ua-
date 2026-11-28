@@ -112,4 +112,44 @@ button:disabled { opacity: 1; }
   text-decoration: none;
 }
 .side-menu a[aria-current] { background: #292b31; color: #fff; }
+.menu-expand {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 .75rem;
+  border: 0;
+  border-radius: .25rem;
+  background: transparent;
+  color: #dedee4;
+  text-align: left;
+  font-size: .95rem;
+}
+.menu-expand .icon { width: 1.35rem; height: 1.35rem; }
+.chevron {
+  width: .55rem;
+  height: .55rem;
+  margin-left: auto;
+  border-right: 2px solid #aeb4bd;
+  border-bottom: 2px solid #aeb4bd;
+  transform: rotate(45deg) translateY(-.15rem);
+}
+.chevron.is-open { transform: rotate(225deg) translate(-.1rem, -.05rem); }
+.menu-subitems {
+  display: grid;
+  gap: .15rem;
+  padding: .1rem 0 .35rem 2.7rem;
+}
+.menu-subitems button {
+  min-height: 2.55rem;
+  border: 0;
+  border-radius: .25rem;
+  background: transparent;
+  color: #bfc3cc;
+  text-align: left;
+  font: inherit;
+  font-size: .9rem;
+}
+.menu-subitems button:active { background: #292b31; color: #fff; }
 .side-menu .icon { width: 1.35rem; height: 1.35rem; }
