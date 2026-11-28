@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk-UA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111216" />
+  <title>Твій стиль ухвалення рішень — МурЧо</title>
+  <meta name="description" content="25 запитань, щоб поміркувати про свій звичний стиль ухвалення рішень." />
+  <link rel="stylesheet" href="../../../shared-header.css" />
+  <link rel="stylesheet" href="../quiz.css" />
+  <link rel="manifest" href="../../../manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="../../../icons/murchо-192.png" />
+  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; color: #f1eff4; background: #111216; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; }
+    main { max-width: 42rem; margin: 0 auto; padding: calc(var(--app-header-height) + .75rem) .75rem 1rem; }
+    h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+    .drawer-layer { display: none; } .drawer-layer.is-open { display: block; }
+  </style>
+</head>
+<body>
+  <header class="top-navigation">
+    <button class="menu-button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side-menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="../../../"><span class="blue">Мур</span><span class="yellow">Чо</span></a>
+    <nav class="top-actions" aria-label="Навігація">
+      <button aria-label="Пошук"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg></button>
+      <button aria-label="Створити допис"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></button>
+      <button aria-label="Сповіщення"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+      <button class="top-profile" aria-label="Профіль"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 22v-2a8 8 0 0 1 16 0v2"/></svg></button>
+    </nav>
+  </header>
+  <div class="drawer-layer" id="side-menu">
+    <button class="drawer-backdrop" aria-label="Закрити меню"></button>
+    <nav class="side-menu" aria-label="Основне меню">
+      <a href="../../../" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l10-8 10 8M5 10v11h5v-7h4v7h5V10"/></svg>Головна</a>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Публікації<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../../../#science">Наука</a><a href="../../../#animals">Тварини</a></div></section>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Розваги<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../../../quizzes/">Квізи</a><a href="../../">Тести</a></div></section>
+    </nav>
+  </div>
+  <main class="quiz-page">
+    <h2>Твій стиль ухвалення рішень</h2>
+    <p class="quiz-intro">Обирай те, що зазвичай ближче саме тобі. Тут немає правильних чи неправильних відповідей.</p>
+    <div id="quiz"></div>
+  </main>
+  <script type="application/json" id="quiz-config">
+  {
+    "expectedCount": 25,
+    "answerCount": 3,
+    "note": "Це розважальний тест для саморефлексії, а не психологічний діагноз чи оцінка здібностей.",
+    "results": {
+      "0": {"title": "Твій підхід — аналітичний", "text": "Ти часто прагнеш зібрати факти, порівняти варіанти й побачити наслідки. Це допомагає діяти обдумано. Іноді корисно визначити достатній обсяг інформації, щоб не відкладати вибір надовго."},
+      "1": {"title": "Твій підхід — обговорювати й узгоджувати", "text": "Тобі часто допомагає почути різні погляди, проговорити сумніви й урахувати людей, яких стосується рішення. Після обговорення спробуй сформулювати власний висновок і наступний крок."},
+      "2": {"title": "Твій підхід — пробувати на практиці", "text": "Ти часто волієш перейти до дії, перевірити ідею невеликим кроком і скоригувати план за результатом. Це додає гнучкості. Для важливих рішень залиш час оцінити ризики й можливі наслідки."},
+      "tie": {"title": "Ти поєднуєш кілька підходів", "text": "У твоїх відповідях немає одного домінантного варіанта. Схоже, ти добираєш спосіб ухвалення рішення до обставин: аналізуєш, радитимешся або перевіряєш ідею на практиці."}
+    },
+    "questions": [
+      {"text":"Перед важливим вибором ти найчастіше…","answers":["Збираєш факти й порівнюєш варіанти","Обговорюєш ситуацію з тими, кого вона стосується","Пробуєш невеликий крок і дивишся, що вийде"]},
+      {"text":"Якщо план раптом змінюється, ти…","answers":["Оцінюєш нові умови й перебудовуєш план","З’ясовуєш, як зміни вплинуть на інших","Швидко обираєш новий напрям і дієш"]},
+      {"text":"Коли потрібно обрати поміж кількома покупками, ти…","answers":["Порівнюєш характеристики й ціну","Питаєш думку людини, якій довіряєш","Обираєш те, що зараз здається найзручнішим"]},
+      {"text":"Нова ідея здається цікавою. Ти спершу…","answers":["Перевіряєш, чи є для неї підстави","Розповідаєш близьким і слухаєш їхні враження","Пробуєш у невеликому масштабі"]},
+      {"text":"У суперечливій ситуації тобі важливо…","answers":["Відокремити факти від припущень","Зрозуміти почуття й потреби сторін","Знайти дію, яка допоможе зрушити справу"]},
+      {"text":"Коли часу на рішення мало, ти…","answers":["Швидко визначаєш найважливіші дані","Запитуєш коротку пораду в когось","Обираєш практичний варіант і починаєш"]},
+      {"text":"Плануючи вихідний, ти радше…","answers":["Продумуєш кілька занять і час на них","Узгоджуєш плани з близькими","Вирішуєш за настроєм упродовж дня"]},
+      {"text":"Якщо припустився помилки, ти…","answers":["З’ясовуєш, що саме призвело до неї","Обговорюєш, як це вплинуло на інших","Виправляєш наслідки й рухаєшся далі"]},
+      {"text":"Нове завдання без чітких інструкцій для тебе — нагода…","answers":["Спершу уточнити критерії й очікування","Звірити розуміння з командою","Почати й уточнювати деталі в процесі"]},
+      {"text":"Коли варіанти майже однаково привабливі, ти…","answers":["Шукаєш додатковий критерій порівняння","З’ясовуєш, який варіант важливіший для команди","Обираєш один і перевіряєш його на практиці"]},
+      {"text":"Поради інших людей ти зазвичай…","answers":["Зважуєш разом із фактами","Ураховуєш як важливу частину рішення","Використовуєш як ідеї для власних спроб"]},
+      {"text":"Перед зміною звичного розкладу ти…","answers":["Продумуєш переваги, витрати й наслідки","Попереджаєш людей, з якими маєш спільні плани","Тестуєш новий розклад кілька днів"]},
+      {"text":"Якщо інформації бракує, ти скоріше…","answers":["Шукаєш надійні джерела","Запитуєш досвід людей, які вже це робили","Починаєш із безпечної проби"]},
+      {"text":"У командному проєкті ти часто…","answers":["Структуруєш завдання та критерії","Допомагаєш узгодити думки учасників","Берешся за перший практичний крок"]},
+      {"text":"Що найбільше додає тобі впевненості у виборі?","answers":["Зрозумілі аргументи й дані","Підтримка та спільне обговорення","Можливість перевірити рішення дією"]},
+      {"text":"Коли рішення має кілька можливих наслідків, ти…","answers":["Уявляєш різні сценарії","Обговорюєш, кого й як вони зачеплять","Обираєш крок, який можна швидко скоригувати"]},
+      {"text":"Якщо хтось не погоджується з твоїм вибором, ти…","answers":["Пояснюєш міркування й переглядаєш аргументи","Намагаєшся знайти спільне рішення","Пропонуєш перевірити обидві ідеї на практиці"]},
+      {"text":"Вивчаючи нову тему, ти радше…","answers":["Читаєш огляди та систематизуєш знання","Ставиш запитання й обговорюєш тему","Вчишся через вправи та спроби"]},
+      {"text":"Коли завдання здається складним, ти…","answers":["Розкладаєш його на зрозумілі частини","Просиш допомогти узгодити пріоритети","Починаєш із найпростішої дії"]},
+      {"text":"Перед тим як погодитися на нову справу, ти…","answers":["Оцінюєш час, ресурси й умови","З’ясовуєш очікування інших учасників","Берешся за пробний етап"]},
+      {"text":"Як ти зазвичай обираєш спосіб розв’язати побутову проблему?","answers":["Шукаєш перевірені інструкції","Питаєш поради в знайомих","Пробуєш просте рішення самостійно"]},
+      {"text":"Коли результат не такий, як очікувалося, ти…","answers":["Аналізуєш, які умови змінили результат","З’ясовуєш враження інших учасників","Коригуєш підхід і пробуєш знову"]},
+      {"text":"Під час обговорення рішення ти частіше…","answers":["Уточнюєш деталі й логіку","Стежиш, щоб кожен міг висловитися","Пропонуєш перейти від слів до тестового кроку"]},
+      {"text":"Що краще допомагає тобі не відкладати вибір?","answers":["Чіткі критерії та крайній термін","Домовленість із людиною, яка чекає відповіді","Маленька дія, яку можна зробити вже зараз"]},
+      {"text":"Озираючись на ухвалене рішення, ти найбільше цінуєш…","answers":["Наскільки добре були зважені факти","Чи вдалося врахувати людей і домовленості","Чого навчив практичний результат"]}
+    ]
+  }
+  </script>
+  <script src="../quiz.js"></script>
+  <script>
+    const menuButton = document.querySelector('.menu-button'), drawer = document.querySelector('.drawer-layer')
+    const toggleMenu = (open) => { drawer.classList.toggle('is-open', open); menuButton.setAttribute('aria-expanded', String(open)) }
+    menuButton.addEventListener('click', () => toggleMenu(!drawer.classList.contains('is-open')))
+    drawer.querySelector('.drawer-backdrop').addEventListener('click', () => toggleMenu(false))
+    drawer.querySelectorAll('.menu-section-title').forEach((button) => button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true'
+      button.setAttribute('aria-expanded', String(open)); button.nextElementSibling.hidden = !open
+      button.querySelector('.chevron').classList.toggle('is-open', open)
+    }))
+  </script>
+</body>
+</html>
