@@ -37,7 +37,8 @@ button:disabled, input:disabled { opacity: 1; }
 .header h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: .035em; }
 .brand-blue { color: #65a9ff; }
 .brand-yellow { color: #f2cf55; }
-.brand-i { color: #f2cf55; font-size: 1.16em; }
+.brand-i { position: relative; color: #fff; font-size: 1.16em; font-weight: 900; }
+.brand-i-dot { position: absolute; top: -.08em; left: 50%; width: .18em; height: .18em; border-radius: 50%; background: currentColor; transform: translateX(-50%); }
 .header-actions { gap: .375rem; }
 .header-actions button { display: grid; place-items: center; font-size: .9375rem; }
 
