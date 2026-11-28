@@ -20,7 +20,7 @@ export default function App() {
   return (
     <div className="portal">
       <header className="header">
-        <h1>Тусівка</h1>
+        <h1 className="brand" aria-label="Тусівка"><span className="brand-blue">ТУС</span><span className="brand-i">І</span><span className="brand-yellow">ВКА</span></h1>
         <div className="header-actions">
           <button disabled aria-label="Сповіщення"><Icon name="bell" /></button>
           <button disabled aria-label="Обліковий запис"><Icon name="account" /></button>
