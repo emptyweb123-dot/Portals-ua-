@@ -46,14 +46,14 @@ button:disabled { opacity: 1; }
 
 .brand {
   display: flex;
-  gap: .12em;
+  gap: 0;
   font-size: 1.55rem;
   line-height: 1;
   font-weight: 800;
   letter-spacing: -.04em;
 }
-.brand span:first-child { color: #65a9ff; }
-.brand span:last-child { color: #f2cf55; }
+.brand-blue { color: #65a9ff; }
+.brand-yellow { color: #f2cf55; }
 
 .top-actions {
   display: flex;
