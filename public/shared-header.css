@@ -130,6 +130,7 @@
 }
 .chevron.is-open { transform: rotate(225deg) translate(-.1rem, -.05rem); }
 .menu-subitems { display: grid; gap: .15rem; padding: .1rem 0 .35rem 2.7rem; }
+.menu-subitems[hidden] { display: none; }
 .menu-subitems a {
   min-height: 2.75rem;
   border: 0;
