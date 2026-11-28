@@ -29,16 +29,18 @@ export default function App() {
             <a href="#popular"><Icon name="game" />Популярне</a>
             <a href="#games"><Icon name="brain" />Вікторини та ігри</a>
             <a href="#movies"><Icon name="film" />Кіно</a>
-            <button className="menu-expand" aria-expanded={publicationsOpen} onClick={() => setPublicationsOpen(!publicationsOpen)}>
-              <Icon name="messages" />Публікації<span className={publicationsOpen ? 'chevron is-open' : 'chevron'} />
-            </button>
-            {publicationsOpen && (
-              <div className="menu-subitems">
-                {['Наука', 'Тварини'].map((item) => (
-                  <button key={item} onClick={() => { setCategory(item); setMenuOpen(false) }}>{item}</button>
-                ))}
-              </div>
-            )}
+            <section className="menu-publications">
+              <button className="menu-section-title" aria-expanded={publicationsOpen} onClick={() => setPublicationsOpen(!publicationsOpen)}>
+                Публікації<span className={publicationsOpen ? 'chevron is-open' : 'chevron'} />
+              </button>
+              {publicationsOpen && (
+                <div className="menu-subitems">
+                  {['Наука', 'Тварини'].map((item) => (
+                    <button key={item} onClick={() => { setCategory(item); setMenuOpen(false) }}>{item}</button>
+                  ))}
+                </div>
+              )}
+            </section>
             <a href="#chats"><Icon name="messages" />Спілкування</a>
           </nav>
         </div>

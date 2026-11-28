@@ -94,7 +94,7 @@ button:disabled { opacity: 1; }
 .side-menu {
   position: absolute;
   inset: 0 auto 0 0;
-  width: min(18rem, 82vw);
+  width: min(26rem, 84vw);
   padding: .8rem .75rem;
   overflow-y: auto;
   border-right: 1px solid #24252b;
@@ -127,6 +127,28 @@ button:disabled { opacity: 1; }
   font-size: .95rem;
 }
 .menu-expand .icon { width: 1.35rem; height: 1.35rem; }
+.menu-publications {
+  margin: .65rem 0;
+  padding: .65rem 0;
+  border-top: 1px solid #292b32;
+  border-bottom: 1px solid #292b32;
+}
+.menu-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 .75rem;
+  border: 0;
+  background: transparent;
+  color: #98a1ad;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-align: left;
+  text-transform: uppercase;
+}
 .chevron {
   width: .55rem;
   height: .55rem;
