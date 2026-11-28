@@ -1,4 +1,6 @@
 main.duo-page { max-width: 42rem; padding-top: calc(var(--app-header-height) + .75rem); }
+.drawer-layer { display: none; }
+.drawer-layer.is-open { display: block; }
 main.duo-page h2 { margin: 0 0 .55rem; padding: .65rem .75rem; border: 1px solid #41444e; border-radius: .45rem; background: #1b1c23; text-align: center; }
 .duo-intro { margin: 0 0 1rem; padding: .7rem .75rem; border: 1px solid #41444e; border-radius: .45rem; background: #1b1c23; color: #bfc3cc; line-height: 1.5; text-align: center; }
 .duo-card { padding: 1rem; border: 1px solid #292b32; border-radius: .9rem; background: #17181e; }

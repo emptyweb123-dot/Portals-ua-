@@ -49,8 +49,10 @@
       </section>`
     const selector = root.querySelector('#first-player')
     const start = root.querySelector('#start-first')
+    start.hidden = !selector.value
     selector.addEventListener('change', () => { start.hidden = !selector.value })
     start.addEventListener('click', () => {
+      if (!selector.value) return
       firstPlayer = selector.value
       playerOrder.splice(0, playerOrder.length, firstPlayer, firstPlayer === 'boy' ? 'girl' : 'boy')
       turn = 0
