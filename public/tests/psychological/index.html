@@ -20,7 +20,7 @@
     .test-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
     .test-card strong { font-size: .95rem; line-height: 1.25; }
     .test-card span { color: #aeb4bd; font-size: .8rem; }
-    .test-card .difficulty { flex: none; font-size: .75rem; line-height: 1.25; white-space: nowrap; }
+    .test-card .difficulty { display: inline-flex; flex: none; align-items: center; padding: .18rem .42rem; border: 1px solid #30323a; border-radius: .4rem; background: #191a20; font-size: .75rem; font-weight: 700; line-height: 1.25; white-space: nowrap; }
     .test-card .difficulty-normal { color: #aeb4bd; }
     .test-card .difficulty-medium { color: #9cc9ff; }
     .test-card .difficulty-hard { color: #ff7373; }
@@ -64,9 +64,9 @@
   <main>
     <h2>Психологічні тести</h2>
     <nav class="test-links" aria-label="Каталог психологічних тестів">
-      <a class="test-card psychological" href="./energy/"><span class="test-card-heading"><strong>Як ти відновлюєш сили?</strong><span class="difficulty difficulty-normal">Звичайний</span></span><span>10 запитань · 2 варіанти відповіді</span></a>
-      <a class="test-card iq" href="./decisions/"><span class="test-card-heading"><strong>Твій стиль ухвалення рішень</strong><span class="difficulty difficulty-medium">Середній</span></span><span>25 запитань · 3 варіанти відповіді</span></a>
-      <a class="test-card psychological" href="./change-style/"><span class="test-card-heading"><strong>Як ти реагуєш на зміни?</strong><span class="difficulty difficulty-hard">Складний</span></span><span>35 запитань · 4 варіанти відповіді</span></a>
+      <a class="test-card psychological" href="./energy/"><span class="test-card-heading"><strong>Як ти відновлюєш сили?</strong><span class="difficulty difficulty-normal">Звичайний</span></span><span>10 запитань</span></a>
+      <a class="test-card iq" href="./decisions/"><span class="test-card-heading"><strong>Твій стиль ухвалення рішень</strong><span class="difficulty difficulty-medium">Середній</span></span><span>25 запитань</span></a>
+      <a class="test-card psychological" href="./change-style/"><span class="test-card-heading"><strong>Як ти реагуєш на зміни?</strong><span class="difficulty difficulty-hard">Складний</span></span><span>35 запитань</span></a>
     </nav>
     <p class="placeholder">Результати допоможуть для саморефлексії та не є психологічним діагнозом.</p>
   </main>
