@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uk-UA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111216" />
+  <title>Побачення навпаки — Тести для двох — МурЧо</title>
+  <meta name="description" content="Короткий тест про те, які спільні заняття й маленькі радощі вам ближчі." />
+  <link rel="stylesheet" href="../../../shared-header.css" />
+  <link rel="stylesheet" href="../duo.css?v=20261128-duo" />
+  <link rel="manifest" href="../../../manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="../../../icons/murchо-192.png" />
+</head>
+<body>
+  <header class="top-navigation">
+    <button class="menu-button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side-menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="../../../"><span class="blue">Мур</span><span class="yellow">Чо</span></a>
+    <nav class="top-actions" aria-label="Навігація">
+      <button aria-label="Пошук"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg></button>
+      <button aria-label="Створити допис"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></button>
+      <button aria-label="Сповіщення"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+      <button class="top-profile" aria-label="Профіль"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 22v-2a8 8 0 0 1 16 0v2"/></svg></button>
+    </nav>
+  </header>
+  <div class="drawer-layer" id="side-menu">
+    <button class="drawer-backdrop" aria-label="Закрити меню"></button>
+    <nav class="side-menu" aria-label="Основне меню">
+      <a href="../../../"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l10-8 10 8M5 10v11h5v-7h4v7h5V10"/></svg>Головна</a>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Публікації<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../../../#science">Наука</a><a href="../../../#animals">Тварини</a></div></section>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Розваги<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../../../quizzes/">Квізи</a><a href="../../">Тести</a></div></section>
+    </nav>
+  </div>
+  <main class="duo-page" data-test-id="date-choice">
+    <h2>Побачення навпаки</h2>
+    <p class="duo-intro">Короткий тест про те, які спільні заняття й маленькі радощі вам ближчі.</p>
+    <div id="duo-quiz" aria-live="polite"></div>
+  </main>
+  <script>
+    const menuButton = document.querySelector('.menu-button'), drawer = document.querySelector('.drawer-layer')
+    const toggleMenu = (open) => { drawer.classList.toggle('is-open', open); menuButton.setAttribute('aria-expanded', String(open)) }
+    menuButton.addEventListener('click', () => toggleMenu(!drawer.classList.contains('is-open')))
+    drawer.querySelector('.drawer-backdrop').addEventListener('click', () => toggleMenu(false))
+    drawer.querySelectorAll('.menu-section-title').forEach((button) => button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true'
+      button.setAttribute('aria-expanded', String(open)); button.nextElementSibling.hidden = !open
+      button.querySelector('.chevron').classList.toggle('is-open', open)
+    }))
+  </script>
+  <script src="../duo.js?v=20261128-duo"></script>
+</body>
+</html>

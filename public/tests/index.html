@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#111216" />
   <title>Тести — МурЧо</title>
-  <meta name="description" content="Тести на IQ та психологічні тести на МурЧо." />
+  <meta name="description" content="Тести на IQ, психологічні тести та тести для двох на МурЧо." />
   <link rel="stylesheet" href="../shared-header.css" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="icon" type="image/png" href="../icons/murchо-192.png" />
@@ -19,7 +19,7 @@
     .test-card { display: flex; flex-direction: column; justify-content: center; gap: .6rem; min-height: 9rem; padding: 1.25rem; border-radius: 1.1rem; color: #f5f3fa; text-decoration: none; }
     .test-card strong { font-size: 1.3rem; }
     .test-card span { color: #d1cfda; font-size: 1rem; }
-    .iq { background: #34314f; } .psychological { background: #203b42; }
+    .iq { background: #34314f; } .psychological { background: #203b42; } .for-two { background: #343344; }
     .drawer-layer { display: none; }
     .drawer-layer.is-open { display: block; }
     .placeholder { color: #bfc3cc; }
@@ -61,6 +61,7 @@
 <nav class="test-links" aria-label="Категорії тестів">
   <a class="test-card iq" href="./iq/"><strong>Тест на IQ</strong><span>Перевір логіку та кмітливість</span></a>
   <a class="test-card psychological" href="./psychological/"><strong>Психологічні тести</strong><span>Дізнайся більше про себе</span></a>
+  <a class="test-card for-two" href="./for-two/"><strong>Тести для двох</strong><span>Відповідайте по черзі та порівнюйте результати</span></a>
 </nav></main>
 <script>
     const menuButton = document.querySelector('.menu-button')

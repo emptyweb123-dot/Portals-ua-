@@ -1,0 +1,191 @@
+(() => {
+  const page = document.querySelector('.duo-page')
+  const root = document.querySelector('#duo-quiz')
+  if (!page || !root) return
+
+  const testId = page.dataset.testId
+  const engagementKey = `murcho-test-engagement:${testId}`
+  let test
+  let firstPlayer = ''
+  let turn = 0
+  let questionIndex = 0
+  const answers = { boy: [], girl: [] }
+  const playerOrder = []
+
+  function loadEngagement() {
+    try {
+      const value = JSON.parse(localStorage.getItem(engagementKey) || '{}')
+      return {
+        likes: Number.isSafeInteger(value.likes) && value.likes > 0 ? value.likes : 0,
+        shares: Number.isSafeInteger(value.shares) && value.shares > 0 ? value.shares : 0,
+        comments: Number.isSafeInteger(value.comments) && value.comments > 0 ? value.comments : 0,
+        liked: value.liked === true,
+      }
+    } catch {
+      return { likes: 0, shares: 0, comments: 0, liked: false }
+    }
+  }
+
+  function saveEngagement(value) {
+    try {
+      localStorage.setItem(engagementKey, JSON.stringify(value))
+    } catch {
+      // The test remains playable when browser storage is unavailable.
+    }
+  }
+
+  function renderSetup() {
+    root.innerHTML = `
+      <section class="duo-card">
+        <div class="duo-field">
+          <label for="first-player">Хто відповідатиме першим?</label>
+          <select id="first-player">
+            <option value="">Оберіть учасника</option>
+            <option value="boy">Хлопець</option>
+            <option value="girl">Дівчина</option>
+          </select>
+        </div>
+        <button class="duo-primary" type="button" id="start-first" hidden>Почати тест</button>
+      </section>`
+    const selector = root.querySelector('#first-player')
+    const start = root.querySelector('#start-first')
+    selector.addEventListener('change', () => { start.hidden = !selector.value })
+    start.addEventListener('click', () => {
+      firstPlayer = selector.value
+      playerOrder.splice(0, playerOrder.length, firstPlayer, firstPlayer === 'boy' ? 'girl' : 'boy')
+      turn = 0
+      questionIndex = 0
+      answers.boy = []
+      answers.girl = []
+      renderQuestion()
+    })
+  }
+
+  function renderQuestion() {
+    const question = test.questions[questionIndex]
+    const player = playerOrder[turn]
+    const progress = Math.round(((questionIndex + 1) / test.questions.length) * 100)
+    root.innerHTML = `
+      <section class="duo-card" aria-labelledby="duo-question">
+        <div class="duo-progress-label"><span>${player === 'boy' ? 'Хлопець' : 'Дівчина'} відповідає · запитання ${questionIndex + 1} з ${test.questionCount}</span><span>${progress}%</span></div>
+        <div class="duo-progress" role="progressbar" aria-label="Прогрес тесту" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div>
+        <h3 class="duo-question" id="duo-question" tabindex="-1">${question.text}</h3>
+        <div class="duo-answers" role="group" aria-label="Варіанти відповіді">
+          ${question.answers.map((answer, index) => `<button class="duo-answer" type="button" data-answer="${index}">${answer}</button>`).join('')}
+        </div>
+      </section>`
+    root.querySelectorAll('[data-answer]').forEach((button) => button.addEventListener('click', () => {
+      answers[player].push(Number(button.dataset.answer))
+      if (questionIndex < test.questions.length - 1) {
+        questionIndex += 1
+        renderQuestion()
+        root.querySelector('#duo-question').focus()
+      } else if (turn === 0) {
+        renderHandoff()
+      } else {
+        renderResults()
+      }
+    }))
+  }
+
+  function renderHandoff() {
+    const nextPlayer = playerOrder[1]
+    root.innerHTML = `
+      <section class="duo-card duo-handoff" aria-live="polite">
+        <h3>Передай телефон партнеру</h3>
+        <p>Тепер відповідатиме ${nextPlayer === 'boy' ? 'хлопець' : 'дівчина'}. Відповіді першого учасника вже збережені на цій сторінці.</p>
+        <button class="duo-primary" type="button">Почати тест</button>
+      </section>`
+    root.querySelector('.duo-primary').addEventListener('click', () => {
+      turn = 1
+      questionIndex = 0
+      renderQuestion()
+    })
+  }
+
+  function renderResults() {
+    const matches = answers.boy.reduce((sum, answer, index) => sum + Number(answer === answers.girl[index]), 0)
+    const percent = Math.round((matches / test.questionCount) * 100)
+    let summary
+    if (percent >= 75) summary = 'У вас багато спільного! Ви часто однаково дивитеся на ситуації та можете легко знаходити спільні рішення.'
+    else if (percent >= 45) summary = 'У вас є чимало спільного, а відмінності можуть стати приводом краще зрозуміти одне одного.'
+    else summary = 'Ви по-різному дивитеся на багато ситуацій. Це чудова нагода розпитати одне одного про вибір і знайти нові ідеї разом.'
+    const tableRows = test.questions.map((question, index) => `
+      <tr><th scope="row">${index + 1}. ${question.text}</th>
+      <td>${question.answers[answers.boy[index]]}</td>
+      <td>${question.answers[answers.girl[index]]}</td></tr>`).join('')
+    const engagement = loadEngagement()
+    root.innerHTML = `
+      <section class="duo-card duo-result" aria-live="polite">
+        <div class="duo-progress-label"><span>Тест завершено</span><span>${test.questionCount} з ${test.questionCount}</span></div>
+        <h3>${test.title}</h3>
+        <p class="duo-match">Однакових відповідей: ${matches} з ${test.questionCount} · ${percent}%</p>
+        <p>${summary}</p>
+        <p>Цей тест створений для спільної розмови й не є оцінкою стосунків.</p>
+        <div class="duo-table-wrap"><table class="duo-table">
+          <caption>Як ви відповіли</caption>
+          <thead><tr><th scope="col">Запитання</th><th scope="col">Хлопець</th><th scope="col">Дівчина</th></tr></thead>
+          <tbody>${tableRows}</tbody>
+        </table></div>
+        <a class="duo-back-link" href="../">До тестів для двох</a>
+      </section>
+      <div class="duo-social-actions" aria-label="Дії з тестом">
+        <button class="duo-social-action" type="button" data-action="like" aria-pressed="${engagement.liked}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg>
+          <span>Сподобалося</span><span data-count="likes">${engagement.likes}</span>
+        </button>
+        <button class="duo-social-action" type="button" data-action="share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          <span>Поділитися</span><span data-count="shares">${engagement.shares}</span>
+        </button>
+      </div>
+      <section class="duo-comments" aria-labelledby="duo-comments-title">
+        <h3 id="duo-comments-title">Коментарі <span data-count="comments">${engagement.comments}</span></h3>
+        <p>Коментувати можуть лише авторизовані користувачі. Увійдіть до облікового запису, щоб залишити коментар.</p>
+        <textarea aria-label="Текст коментаря" placeholder="Напишіть коментар…" disabled></textarea>
+        <button type="button" disabled>Надіслати</button>
+      </section>`
+    root.querySelector('[data-action="like"]').addEventListener('click', (event) => {
+      const button = event.currentTarget
+      engagement.liked = !engagement.liked
+      engagement.likes = Math.max(0, engagement.likes + (engagement.liked ? 1 : -1))
+      saveEngagement(engagement)
+      button.setAttribute('aria-pressed', String(engagement.liked))
+      button.querySelector('[data-count="likes"]').textContent = String(engagement.likes)
+    })
+    root.querySelector('[data-action="share"]').addEventListener('click', async (event) => {
+      const button = event.currentTarget
+      engagement.shares += 1
+      saveEngagement(engagement)
+      button.querySelector('[data-count="shares"]').textContent = String(engagement.shares)
+      const shareUrl = new URL(location.href)
+      shareUrl.search = ''
+      shareUrl.hash = ''
+      try {
+        if (navigator.share) await navigator.share({ title: document.title, url: shareUrl.href })
+        else if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(shareUrl.href)
+        else button.setAttribute('title', 'Посилання на тест скопіюйте з адресного рядка')
+      } catch {
+        // Keep the count of the requested share action if the share sheet closes.
+      }
+    })
+  }
+
+  async function loadTest() {
+    try {
+      const response = await fetch('../tests.json')
+      if (!response.ok) throw new Error()
+      const data = await response.json()
+      test = data.tests.find((item) => item.id === testId)
+      if (!test || test.questions.length !== test.questionCount || test.questions.some((question) => question.answers.length !== test.answerCount)) throw new Error()
+      document.title = `${test.title} — Тести для двох — МурЧо`
+      page.querySelector('h2').textContent = test.title
+      page.querySelector('.duo-intro').textContent = test.description
+      renderSetup()
+    } catch {
+      root.innerHTML = '<p class="duo-error">Не вдалося завантажити тест. Оновіть сторінку й спробуйте ще раз.</p>'
+    }
+  }
+
+  loadTest()
+})()
