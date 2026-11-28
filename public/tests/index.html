@@ -6,36 +6,22 @@
   <meta name="theme-color" content="#111216" />
   <title>Тести — МурЧо</title>
   <meta name="description" content="Тести на IQ та психологічні тести на МурЧо." />
+  <link rel="stylesheet" href="../shared-header.css" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="icon" type="image/png" href="../icons/murchо-192.png" />
   <style>
     :root { color-scheme: dark; font-family: Arial, sans-serif; color: #f1eff4; background: #111216; }
     * { box-sizing: border-box; }
     body { min-height: 100vh; margin: 0; }
-    .top-navigation { position: fixed; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; gap: .6rem; width: min(100%, 33rem); min-height: 3.5rem; margin: auto; padding: .35rem .75rem; border-bottom: 1px solid #24252b; background: #111216; }
-    .top-navigation button { display: grid; place-items: center; width: 2rem; height: 2.25rem; flex: none; border: 0; background: transparent; color: inherit; }
-    .menu-button { gap: .25rem; align-content: center; }
-    .menu-button span { width: 1.35rem; height: 2px; border-radius: 2px; background: #e6e5eb; }
-    .brand { display: flex; gap: 0; color: inherit; font-size: 1.55rem; line-height: 1; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
-    .blue { color: #65a9ff; } .yellow { color: #f2cf55; }
-    .top-actions { display: flex; align-items: center; gap: .3rem; margin-left: auto; }
-    .icon { width: 1.4rem; height: 1.4rem; }
-    .top-profile { width: 2rem!important; height: 2rem!important; border-radius: 50%!important; background: #292a34!important; }
-    main { max-width: 42rem; margin: 0 auto; padding: 4.25rem .75rem 1rem; }
+    main { max-width: 42rem; margin: 0 auto; padding: calc(var(--app-header-height) + .75rem) .75rem 1rem; }
     h2 { margin: 0 0 1rem; font-size: 1.2rem; }
     .test-links { display: grid; gap: .75rem; }
     .test-card { display: flex; flex-direction: column; justify-content: center; gap: .6rem; min-height: 9rem; padding: 1.25rem; border-radius: 1.1rem; color: #f5f3fa; text-decoration: none; }
     .test-card strong { font-size: 1.3rem; }
     .test-card span { color: #d1cfda; font-size: 1rem; }
     .iq { background: #34314f; } .psychological { background: #203b42; }
-    .drawer-layer { display:none; position:fixed; z-index:20; inset:3.5rem 0 0; }
-    .drawer-layer.is-open { display:block; }
-    .drawer-backdrop { position:absolute; inset:0; width:100%; height:100%; background:rgb(0 0 0 / 58%); }
-    .side-menu { position:absolute; inset:0 auto 0 0; width:min(26rem,84vw); padding:.8rem .75rem; overflow-y:auto; border-right:1px solid #24252b; background:#111216; }
-    .side-menu a { display:flex; align-items:center; min-height:3rem; padding:0 .75rem; border-bottom:1px solid #292b32; color:#dedee4; text-decoration:none; }
-    .side-menu details { padding:.35rem 0; border-bottom:1px solid #292b32; }
-    .side-menu summary { min-height:2.75rem; padding:.7rem .75rem; color:#98a1ad; font-size:.78rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
-    .side-menu details a { margin-left:1.5rem; font-size:1rem; font-weight:600; }
+    .drawer-layer { display: none; }
+    .drawer-layer.is-open { display: block; }
     .placeholder { color: #bfc3cc; }
     @media (min-width: 32rem) { .test-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
