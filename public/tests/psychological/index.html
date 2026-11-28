@@ -15,8 +15,8 @@
     body { min-height: 100vh; margin: 0; }
     main { max-width: 42rem; margin: 0 auto; padding: calc(var(--app-header-height) + .75rem) .75rem 1rem; }
     h2 { margin: 0 0 .75rem; padding: .55rem .65rem; border: 1px solid #30323a; border-radius: .45rem; background: #191a20; font-size: 1.05rem; }
-    .test-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; margin: 0 0 .65rem; }
-    .test-filter { min-width: 0; padding: .5rem .15rem; border: 1px solid #30323a; border-radius: .4rem; background: #191a20; color: #aeb4bd; font: inherit; font-size: .7rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    .test-filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; margin: 0 0 .65rem; }
+    .test-filter { min-width: 0; padding: .5rem .1rem; border: 1px solid #30323a; border-radius: .4rem; background: #191a20; color: #aeb4bd; font: inherit; font-size: .61rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
     .test-filter[aria-pressed="true"] { border-color: #566071; background: #292b32; color: #f1eff4; }
     .test-links { display: grid; gap: 0; }
     .test-card { display: flex; flex-direction: column; min-height: 7rem; padding: .6rem .5rem .5rem; border-bottom: 1px solid #292b32; background: transparent; }
@@ -73,7 +73,8 @@
   <main>
     <h2>Психологічні тести</h2>
     <div class="test-filters" role="group" aria-label="Сортування та рівень складності">
-      <button class="test-filter" type="button" data-filter="popular" aria-pressed="true">Популярні</button>
+      <button class="test-filter" type="button" data-filter="all" aria-pressed="true">Усі</button>
+      <button class="test-filter" type="button" data-filter="popular" aria-pressed="false">Популярні</button>
       <button class="test-filter" type="button" data-filter="normal" aria-pressed="false">Звичайні</button>
       <button class="test-filter" type="button" data-filter="medium" aria-pressed="false">Середні</button>
       <button class="test-filter" type="button" data-filter="hard" aria-pressed="false">Складні</button>
@@ -134,7 +135,7 @@
         const filter = button.dataset.filter
         filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
         testCards.forEach((card) => {
-          card.hidden = filter !== 'popular' && card.dataset.difficulty !== filter
+          card.hidden = !['all', 'popular'].includes(filter) && card.dataset.difficulty !== filter
         })
         if (filter === 'popular') {
           testCards.sort((a, b) => Number(b.dataset.likes) - Number(a.dataset.likes))
