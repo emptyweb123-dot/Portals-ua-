@@ -9,9 +9,7 @@ main.quiz-page h2 { margin: 0 0 .55rem; padding: .65rem .75rem; border: 1px soli
 .answers { display: grid; gap: .6rem; }
 .answer-option { min-height: 3.25rem; padding: .75rem; border: 1px solid #383a44; border-radius: .65rem; background: #22242b; color: #f1eff4; text-align: left; line-height: 1.4; cursor: pointer; }
 .answer-option[aria-pressed="true"] { border-color: #65a9ff; background: #252d3b; }
-.quiz-controls { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1rem; }
-.quiz-controls button, .quiz-restart { min-height: 2.75rem; padding: .65rem 1rem; border: 0; border-radius: .55rem; background: #34314f; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-.quiz-controls button:disabled { opacity: .45; cursor: default; }
+.quiz-restart { min-height: 2.75rem; padding: .65rem 1rem; border: 0; border-radius: .55rem; background: #34314f; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .quiz-result h3 { margin: .2rem 0 .75rem; font-size: 1.3rem; }
 .quiz-result p { color: #d1cfda; line-height: 1.55; }
 .quiz-result .result-note { color: #9da3ae; font-size: .9rem; }
