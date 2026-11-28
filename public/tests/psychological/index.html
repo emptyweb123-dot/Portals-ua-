@@ -40,22 +40,43 @@
   <div class="drawer-layer" id="side-menu">
     <button class="drawer-backdrop" aria-label="Закрити меню"></button>
     <nav class="side-menu" aria-label="Основне меню">
-      <a href="../../">Головна</a>
-      <details><summary>Публікації</summary><a href="../../#science">Наука</a><a href="../../#animals">Тварини</a></details>
-      <details><summary>Розваги</summary><a href="../../quizzes/">Квізи</a><a href="../../tests/">Тести</a></details>
+      <a href="../../" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l10-8 10 8M5 10v11h5v-7h4v7h5V10"/></svg>Головна</a>
+      <section class="menu-section">
+        <button class="menu-section-title" aria-expanded="false">Публікації<span class="chevron"></span></button>
+        <div class="menu-subitems" hidden>
+          <a href="../../#science">Наука</a>
+          <a href="../../#animals">Тварини</a>
+        </div>
+      </section>
+      <section class="menu-section">
+        <button class="menu-section-title" aria-expanded="false">Розваги<span class="chevron"></span></button>
+        <div class="menu-subitems" hidden>
+          <a href="../../quizzes/">Квізи</a>
+          <a href="../../tests/">Тести</a>
+        </div>
+      </section>
     </nav>
   </div>
   <main><h2>Психологічні тести</h2></main>
-  <script>
+<script>
     const menuButton = document.querySelector('.menu-button')
     const drawer = document.querySelector('.drawer-layer')
-    const backdrop = document.querySelector('.drawer-backdrop')
     const toggleMenu = (open) => {
       drawer.classList.toggle('is-open', open)
       menuButton.setAttribute('aria-expanded', String(open))
     }
+
     menuButton.addEventListener('click', () => toggleMenu(!drawer.classList.contains('is-open')))
-    backdrop.addEventListener('click', () => toggleMenu(false))
+    drawer.querySelector('.drawer-backdrop').addEventListener('click', () => toggleMenu(false))
+
+    drawer.querySelectorAll('.menu-section-title').forEach((button) => {
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') !== 'true'
+        button.setAttribute('aria-expanded', String(open))
+        button.nextElementSibling.hidden = !open
+        button.querySelector('.chevron').classList.toggle('is-open', open)
+      })
+    })
   </script>
 </body>
 </html>
