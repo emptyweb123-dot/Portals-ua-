@@ -1,10 +1,26 @@
 {
   "id": "./",
-  "name": "Український розважальний портал",
-  "short_name": "Портал",
-  "description": "Український розважальний портал у розробці.",
+  "name": "Тусівка",
+  "short_name": "Тусівка",
+  "description": "Розважальний портал українською мовою: мініігри, вікторини, кіно та спілкування.",
   "lang": "uk-UA",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone"
+  "display": "standalone",
+  "background_color": "#15161c",
+  "theme_color": "#15161c",
+  "icons": [
+    {
+      "src": "./icons/tusivka-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/tusivka-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
