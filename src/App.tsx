@@ -27,6 +27,7 @@ export default function App() {
             <a href="#popular"><Icon name="game" />Популярне</a>
             <a href="#games"><Icon name="brain" />Вікторини та ігри</a>
             <a href="#movies"><Icon name="film" />Кіно</a>
+            <a href="./articles/"><Icon name="messages" />Статті</a>
             <a href="#chats"><Icon name="messages" />Спілкування</a>
           </nav>
         </div>
