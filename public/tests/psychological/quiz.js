@@ -6,7 +6,7 @@
   let config
   try {
     config = JSON.parse(configNode.textContent)
-    if (!Array.isArray(config.questions) || config.questions.length !== config.expectedCount || config.questions.some((q) => !q.text || !Array.isArray(q.answers) || q.answers.length !== config.answerCount)) throw new Error()
+    if (!config.id || !Array.isArray(config.questions) || config.questions.length !== config.expectedCount || config.questions.some((q) => !q.text || !Array.isArray(q.answers) || q.answers.length !== config.answerCount)) throw new Error()
   } catch {
     root.innerHTML = '<p class="quiz-error">Не вдалося завантажити тест. Оновіть сторінку й спробуйте ще раз.</p>'
     return
@@ -14,6 +14,29 @@
 
   let current = 0
   const selected = Array(config.questions.length).fill(null)
+  const engagementKey = `murcho-test-engagement:${config.id}`
+
+  function getEngagement() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(engagementKey) || '{}')
+      return {
+        likes: Number.isSafeInteger(saved.likes) && saved.likes > 0 ? saved.likes : 0,
+        shares: Number.isSafeInteger(saved.shares) && saved.shares > 0 ? saved.shares : 0,
+        comments: Number.isSafeInteger(saved.comments) && saved.comments > 0 ? saved.comments : 0,
+        liked: saved.liked === true,
+      }
+    } catch {
+      return { likes: 0, shares: 0, comments: 0, liked: false }
+    }
+  }
+
+  function saveEngagement(engagement) {
+    try {
+      localStorage.setItem(engagementKey, JSON.stringify(engagement))
+    } catch {
+      // Keep the quiz usable when browser storage is unavailable.
+    }
+  }
 
   function renderQuestion() {
     const question = config.questions[current]
@@ -43,8 +66,55 @@
     const max = Math.max(...counts)
     const winners = counts.flatMap((count, index) => count === max ? [index] : [])
     const outcome = config.results[winners.length === 1 ? winners[0] : 'tie']
-    root.innerHTML = `<section class="quiz-card quiz-result" aria-live="polite"><div class="quiz-progress-label"><span>Тест завершено</span><span>${config.questions.length} з ${config.questions.length}</span></div><h3>${outcome.title}</h3><p>${outcome.text}</p><p class="result-note">${config.note}</p><button class="quiz-restart" type="button">Пройти ще раз</button></section>`
-    root.querySelector('.quiz-restart').addEventListener('click', () => { current = 0; selected.fill(null); renderQuestion() })
+    const engagement = getEngagement()
+    root.innerHTML = `
+      <section class="quiz-card quiz-result" aria-live="polite">
+        <div class="quiz-progress-label"><span>Тест завершено</span><span>${config.questions.length} з ${config.questions.length}</span></div>
+        <h3>${outcome.title}</h3><p>${outcome.text}</p><p class="result-note">${config.note}</p>
+        <a class="quiz-back-to-tests" href="../">До тестів</a>
+      </section>
+      <div class="quiz-social-actions" aria-label="Дії з тестом">
+        <button class="quiz-social-action" type="button" data-action="like" aria-pressed="${engagement.liked}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg>
+          <span>Сподобалося</span><span data-count="likes">${engagement.likes}</span>
+        </button>
+        <button class="quiz-social-action" type="button" data-action="share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          <span>Поділитися</span><span data-count="shares">${engagement.shares}</span>
+        </button>
+      </div>
+      <section class="quiz-comments" aria-labelledby="quiz-comments-title">
+        <h3 id="quiz-comments-title">Коментарі <span data-count="comments">${engagement.comments}</span></h3>
+        <p>Коментувати можуть лише авторизовані користувачі. Увійдіть до облікового запису, щоб залишити коментар.</p>
+        <textarea aria-label="Текст коментаря" placeholder="Напишіть коментар…" disabled></textarea>
+        <button type="button" disabled>Надіслати</button>
+      </section>`
+
+    root.querySelector('[data-action="like"]').addEventListener('click', (event) => {
+      const button = event.currentTarget
+      engagement.liked = !engagement.liked
+      engagement.likes = Math.max(0, engagement.likes + (engagement.liked ? 1 : -1))
+      saveEngagement(engagement)
+      button.setAttribute('aria-pressed', String(engagement.liked))
+      button.querySelector('[data-count="likes"]').textContent = String(engagement.likes)
+    })
+
+    root.querySelector('[data-action="share"]').addEventListener('click', async (event) => {
+      const button = event.currentTarget
+      engagement.shares += 1
+      saveEngagement(engagement)
+      button.querySelector('[data-count="shares"]').textContent = String(engagement.shares)
+      const shareUrl = new URL(location.href)
+      shareUrl.search = ''
+      shareUrl.hash = ''
+      try {
+        if (navigator.share) await navigator.share({ title: document.title, url: shareUrl.href })
+        else if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(shareUrl.href)
+        else button.setAttribute('title', 'Посилання на тест скопіюйте з адресного рядка')
+      } catch {
+        // Count the requested share action even if the share sheet is dismissed.
+      }
+    })
   }
 
   renderQuestion()
