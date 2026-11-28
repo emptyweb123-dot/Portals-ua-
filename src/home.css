@@ -69,7 +69,7 @@ button:disabled { opacity: 1; }
   border-radius: 50% !important;
   background: #292a34 !important;
 }
-.top-profile .icon { width: 1.2rem; height: 1.2rem; }
+.top-profile img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 
 .feed-search {
   display: flex;

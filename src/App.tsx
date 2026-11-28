@@ -15,7 +15,7 @@ export default function App() {
         <nav className="top-actions" aria-label="Навігація">
           <button disabled aria-label="Створити допис"><Icon name="create" /></button>
           <button disabled aria-label="Сповіщення"><Icon name="bell" /></button>
-          <button className="top-profile" disabled aria-label="Профіль"><Icon name="profile" /></button>
+          <button className="top-profile" disabled aria-label="Профіль"><img src="./icons/murchо-192.png" alt="" /></button>
         </nav>
       </header>
       <div className="feed-search">
