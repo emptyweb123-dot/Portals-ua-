@@ -64,12 +64,18 @@ button:disabled { opacity: 1; }
 
 .icon { width: 1.4rem; height: 1.4rem; flex: none; }
 
-.top-profile {
+.top-navigation .top-profile {
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  min-height: 2rem;
   margin-left: .15rem;
-  border-radius: 50% !important;
-  background: #292a34 !important;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #292a34;
+  aspect-ratio: 1;
 }
-.top-profile .icon { width: 1.2rem; height: 1.2rem; }
+.top-profile .icon { display: block; width: 1.15rem; height: 1.15rem; }
 
 .feed-search {
   display: flex;
