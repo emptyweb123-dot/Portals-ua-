@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#111216" />
-  <title>Тест на IQ — МурЧо</title>
-  <meta name="description" content="Тести на логіку та кмітливість." />
+  <title>Тести на IQ — МурЧо</title>
+  <meta name="description" content="Логічні задачі та тести на кмітливість трьох рівнів складності." />
   <link rel="stylesheet" href="../../shared-header.css" />
   <link rel="manifest" href="../../manifest.webmanifest" />
   <link rel="icon" type="image/png" href="../../icons/murchо-192.png" />
@@ -14,16 +14,29 @@
     * { box-sizing: border-box; }
     body { min-height: 100vh; margin: 0; }
     main { max-width: 42rem; margin: 0 auto; padding: calc(var(--app-header-height) + .75rem) .75rem 1rem; }
-    h2 { margin: 0 0 1rem; font-size: 1.2rem; }
-    .test-links { display: grid; gap: .75rem; }
-    .test-card { display: flex; flex-direction: column; justify-content: center; gap: .6rem; min-height: 9rem; padding: 1.25rem; border-radius: 1.1rem; color: #f5f3fa; text-decoration: none; }
-    .test-card strong { font-size: 1.3rem; }
-    .test-card span { color: #d1cfda; font-size: 1rem; }
-    .iq { background: #34314f; } .psychological { background: #203b42; }
+    h2 { margin: 0 0 .75rem; padding: .55rem .65rem; border: 1px solid #30323a; border-radius: .45rem; background: #191a20; font-size: 1.05rem; }
+    .test-filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; margin: 0 0 .65rem; }
+    .test-filter { min-width: 0; padding: .5rem .1rem; border: 1px solid #30323a; border-radius: .4rem; background: #191a20; color: #aeb4bd; font: inherit; font-size: .61rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    .test-filter[aria-pressed="true"] { border-color: #566071; background: #292b32; color: #f1eff4; }
+    .test-links { display: grid; gap: 0; }
+    .test-card { display: flex; flex-direction: column; min-height: 7rem; padding: .6rem .5rem .5rem; border-bottom: 1px solid #292b32; background: transparent; }
+    .test-card[hidden] { display: none; }
+    .test-card-main { display: flex; flex-direction: column; gap: .2rem; color: #dedee4; text-decoration: none; }
+    .test-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+    .test-card strong { font-size: .95rem; line-height: 1.25; }
+    .test-card span { color: #aeb4bd; font-size: .8rem; }
+    .test-card .difficulty { display: inline-flex; flex: none; align-items: center; padding: .18rem .42rem; border: 1px solid #30323a; border-radius: .4rem; background: #191a20; font-size: .75rem; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+    .test-card .difficulty-normal { color: #aeb4bd; }
+    .test-card .difficulty-medium { color: #9cc9ff; }
+    .test-card .difficulty-hard { color: #ff7373; }
+    .test-card-main:active { color: #fff; }
+    .test-card-actions { display: flex; align-items: center; gap: 2rem; margin-top: auto; padding-top: .8rem; }
+    .social-action { display: inline-flex; align-items: center; gap: .35rem; padding: .1rem 0; border: 0; background: transparent; color: #aeb4bd; font: inherit; font-size: .8rem; line-height: 1; }
+    .social-action svg { width: 1.15rem; height: 1.15rem; flex: none; }
+    .social-action:disabled { opacity: 1; }
     .drawer-layer { display: none; }
     .drawer-layer.is-open { display: block; }
     .placeholder { color: #bfc3cc; }
-    @media (min-width: 32rem) { .test-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
@@ -57,26 +70,92 @@
       </section>
     </nav>
   </div>
-  <main><h2>Тест на IQ</h2></main>
-<script>
-    const menuButton = document.querySelector('.menu-button')
-    const drawer = document.querySelector('.drawer-layer')
-    const toggleMenu = (open) => {
-      drawer.classList.toggle('is-open', open)
-      menuButton.setAttribute('aria-expanded', String(open))
-    }
-
-    menuButton.addEventListener('click', () => toggleMenu(!drawer.classList.contains('is-open')))
-    drawer.querySelector('.drawer-backdrop').addEventListener('click', () => toggleMenu(false))
-
-    drawer.querySelectorAll('.menu-section-title').forEach((button) => {
-      button.addEventListener('click', () => {
-        const open = button.getAttribute('aria-expanded') !== 'true'
-        button.setAttribute('aria-expanded', String(open))
-        button.nextElementSibling.hidden = !open
-        button.querySelector('.chevron').classList.toggle('is-open', open)
-      })
-    })
+  <main>
+    <h2>Тести на IQ</h2>
+    <div class="test-filters" role="group" aria-label="Сортування та рівень складності">
+      <button class="test-filter" type="button" data-filter="all" aria-pressed="true">Усі</button>
+      <button class="test-filter" type="button" data-filter="popular" aria-pressed="false">Популярні</button>
+      <button class="test-filter" type="button" data-filter="normal" aria-pressed="false">Звичайні</button>
+      <button class="test-filter" type="button" data-filter="medium" aria-pressed="false">Середні</button>
+      <button class="test-filter" type="button" data-filter="hard" aria-pressed="false">Складні</button>
+    </div>
+    <nav class="test-links" aria-label="Каталог тестів на IQ">
+      <article class="test-card" data-test-id="number-patterns" data-difficulty="normal" data-likes="0">
+        <a class="test-card-main" href="./number-patterns/"><span class="test-card-heading"><strong>Числові закономірності</strong><span class="difficulty difficulty-normal">Звичайний</span></span><span>10 запитань</span><span>Знайди правило в числовому ряді та обери наступне число.</span></a>
+        <div class="test-card-actions" aria-label="Дії з тестом">
+          <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>      <article class="test-card" data-test-id="shape-sequences" data-difficulty="normal" data-likes="0">
+        <a class="test-card-main" href="./shape-sequences/"><span class="test-card-heading"><strong>Послідовності фігур</strong><span class="difficulty difficulty-normal">Звичайний</span></span><span>10 запитань</span><span>Перевір уважність до повторів, чергувань і простих схем.</span></a>
+        <div class="test-card-actions" aria-label="Дії з тестом">
+          <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>      <article class="test-card" data-test-id="quick-logic" data-difficulty="normal" data-likes="0">
+        <a class="test-card-main" href="./quick-logic/"><span class="test-card-heading"><strong>Швидка логіка</strong><span class="difficulty difficulty-normal">Звичайний</span></span><span>10 запитань</span><span>Короткі задачі на закономірності та послідовне міркування.</span></a>
+        <div class="test-card-actions" aria-label="Дії з тестом">
+          <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>      <article class="test-card" data-test-id="logic-links" data-difficulty="medium" data-likes="0">
+        <a class="test-card-main" href="./logic-links/"><span class="test-card-heading"><strong>Логічні зв’язки</strong><span class="difficulty difficulty-medium">Середній</span></span><span>15 запитань</span><span>Поєднуй кілька підказок і знаходь правило послідовності.</span></a>
+        <div class="test-card-actions" aria-label="Дії з тестом">
+          <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>      <article class="test-card" data-test-id="number-matrices" data-difficulty="medium" data-likes="0">
+        <a class="test-card-main" href="./number-matrices/"><span class="test-card-heading"><strong>Числові матриці</strong><span class="difficulty difficulty-medium">Середній</span></span><span>15 запитань</span><span>Розглядай числа у рядках і визначай принцип їх побудови.</span></a>
+        <div class="test-card-actions" aria-label="Дії з тестом">
+          <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>      <article class="test-card" data-test-id="spatial-thinking" data-difficulty="medium" data-likes="0">
+        <a class="test-card-main" href="./spatial-thinking/"><span class="test-card-heading"><strong>Просторове мислення</strong><span class="difficulty difficulty-medium">Середній</span></span><span>15 запитань</span><span>Відстежуй повороти, симетрію та зміну елементів у схемах.</span></a>
+        <div class="test-card-actions" aria-label="Дії з тестом">
+          <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>      <article class="test-card" data-test-id="multi-step-logic" data-difficulty="hard" data-likes="0">
+        <a class="test-card-main" href="./multi-step-logic/"><span class="test-card-heading"><strong>Багатокрокова логіка</strong><span class="difficulty difficulty-hard">Складний</span></span><span>26 запитань</span><span>Застосовуй кілька правил одночасно та перевіряй висновки.</span></a>
+        <div class="test-card-actions" aria-label="Дії з тестом">
+          <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>      <article class="test-card" data-test-id="complex-patterns" data-difficulty="hard" data-likes="0">
+        <a class="test-card-main" href="./complex-patterns/"><span class="test-card-heading"><strong>Складні закономірності</strong><span class="difficulty difficulty-hard">Складний</span></span><span>26 запитань</span><span>Знаходь приховані правила у змішаних числових рядах.</span></a>
+        <div class="test-card-actions" aria-label="Дії з тестом">
+          <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>      <article class="test-card" data-test-id="visual-challenges" data-difficulty="hard" data-likes="0">
+        <a class="test-card-main" href="./visual-challenges/"><span class="test-card-heading"><strong>Візуальні задачі</strong><span class="difficulty difficulty-hard">Складний</span></span><span>26 запитань</span><span>Аналізуй схеми, симетрію й послідовну зміну фігур.</span></a>
+        <div class="test-card-actions" aria-label="Дії з тестом">
+          <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>
+    </nav>
+    <p class="placeholder">Ці розважальні задачі не є стандартизованим вимірюванням IQ.</p>
+  </main>
+  <script>
+    const menuButton=document.querySelector('.menu-button'), drawer=document.querySelector('.drawer-layer')
+    const toggleMenu=(open)=>{drawer.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open))}
+    menuButton.addEventListener('click',()=>toggleMenu(!drawer.classList.contains('is-open')))
+    drawer.querySelector('.drawer-backdrop').addEventListener('click',()=>toggleMenu(false))
+    drawer.querySelectorAll('.menu-section-title').forEach((button)=>button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.nextElementSibling.hidden=!open;button.querySelector('.chevron').classList.toggle('is-open',open)}))
+    document.querySelectorAll('.test-card[data-test-id]').forEach((card)=>{try{const saved=JSON.parse(localStorage.getItem(`murcho-test-engagement:${card.dataset.testId}`)||'{}');for(const stat of ['likes','comments','shares']){const count=Number.isSafeInteger(saved[stat])&&saved[stat]>0?saved[stat]:0;card.querySelector(`[data-stat="${stat}"]`).textContent=String(count);if(stat==='likes')card.dataset.likes=String(count)}}catch{}})
+    const cards=[...document.querySelectorAll('.test-card')],list=document.querySelector('.test-links'),buttons=document.querySelectorAll('.test-filter')
+    buttons.forEach((button)=>button.addEventListener('click',()=>{const filter=button.dataset.filter;buttons.forEach((item)=>item.setAttribute('aria-pressed',String(item===button)));cards.forEach((card)=>card.hidden=!['all','popular'].includes(filter)&&card.dataset.difficulty!==filter);if(filter==='popular'){cards.sort((a,b)=>Number(b.dataset.likes)-Number(a.dataset.likes));cards.forEach((card)=>list.append(card))}}))
   </script>
 </body>
 </html>

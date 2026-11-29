@@ -6,6 +6,8 @@ main.quiz-page h2 { margin: 0 0 .55rem; padding: .65rem .75rem; border: 1px soli
 .quiz-progress { height: .35rem; overflow: hidden; border-radius: 1rem; background: #292b32; }
 .quiz-progress span { display: block; height: 100%; border-radius: inherit; background: #65a9ff; transition: width .2s ease; }
 .question { min-height: 5.5rem; margin: 1.2rem 0 .85rem; font-size: 1.15rem; line-height: 1.45; }
+.question-visual { display: flex; justify-content: center; margin: -.25rem 0 1rem; }
+.question-visual svg { display: block; width: min(100%, 17rem); height: auto; }
 .answers { display: grid; gap: .6rem; }
 .answer-option { min-height: 3.25rem; padding: .75rem; border: 1px solid #383a44; border-radius: .65rem; background: #22242b; color: #f1eff4; text-align: left; line-height: 1.4; cursor: pointer; }
 .answer-option[aria-pressed="true"] { border-color: #65a9ff; background: #252d3b; }

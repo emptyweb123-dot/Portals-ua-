@@ -46,6 +46,7 @@
         <div class="quiz-progress-label"><span>Питання ${current + 1} з ${config.questions.length}</span><span>${progress}%</span></div>
         <div class="quiz-progress" role="progressbar" aria-label="Прогрес тесту" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div>
         <h3 class="question" id="question-text" tabindex="-1">${question.text}</h3>
+        ${question.visual ? `<div class="question-visual" aria-label="Схема до запитання">${question.visual}</div>` : ''}
         <div class="answers" role="group" aria-label="Варіанти відповіді">${question.answers.map((answer, index) => `<button class="answer-option" type="button" aria-pressed="${selected[current] === index}" data-answer="${index}">${answer}</button>`).join('')}</div>
       </section>`
     root.querySelectorAll('[data-answer]').forEach((button) => button.addEventListener('click', () => {
@@ -61,16 +62,25 @@
   }
 
   function renderResult() {
-    const counts = Array(config.answerCount).fill(0)
-    selected.forEach((answer) => { counts[answer] += 1 })
-    const max = Math.max(...counts)
-    const winners = counts.flatMap((count, index) => count === max ? [index] : [])
-    const outcome = config.results[winners.length === 1 ? winners[0] : 'tie']
+    let outcome
+    let score = 0
+    if (config.mode === 'scored') {
+      score = selected.reduce((total, answer, index) => total + (answer === config.questions[index].correctAnswer ? 1 : 0), 0)
+      const ratio = score / config.questions.length
+      const band = ratio >= .8 ? 'high' : ratio >= .5 ? 'middle' : 'low'
+      outcome = config.results[band]
+    } else {
+      const counts = Array(config.answerCount).fill(0)
+      selected.forEach((answer) => { counts[answer] += 1 })
+      const max = Math.max(...counts)
+      const winners = counts.flatMap((count, index) => count === max ? [index] : [])
+      outcome = config.results[winners.length === 1 ? winners[0] : 'tie']
+    }
     const engagement = getEngagement()
     root.innerHTML = `
       <section class="quiz-card quiz-result" aria-live="polite">
         <div class="quiz-progress-label"><span>Тест завершено</span><span>${config.questions.length} з ${config.questions.length}</span></div>
-        <h3>${outcome.title}</h3><p>${outcome.text}</p><p class="result-note">${config.note}</p>
+        <h3>${outcome.title}</h3>${config.mode === 'scored' ? `<p class="quiz-score">Правильних відповідей: ${score} з ${config.questions.length}</p>` : ''}<p>${outcome.text}</p><p class="result-note">${config.note}</p>
         <a class="quiz-back-to-tests" href="../">До тестів</a>
       </section>
       <div class="quiz-social-actions" aria-label="Дії з тестом">
