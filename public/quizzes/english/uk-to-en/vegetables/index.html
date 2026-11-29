@@ -1,0 +1,56 @@
+<!doctype html><html lang="uk-UA"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#111216"/><title>Овочі: з української англійською — МурЧо</title><meta name="description" content="Тематичний квіз «овочі»."/><link rel="stylesheet" href="../../../../shared-header.css"/><link rel="manifest" href="../../../../manifest.webmanifest"/><link rel="icon" type="image/png" href="../../../../icons/murchо-192.png"/>  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; color: #f1eff4; background: #111216; }
+    * { box-sizing: border-box; } body { min-height: 100vh; margin: 0; }
+    main { width: min(100%, 42rem); margin: 0 auto; padding: calc(var(--app-header-height) + .75rem) .75rem 1.5rem; }
+    h2 { margin: 0 0 .7rem; padding: .65rem .75rem; border: 1px solid #41444e; border-radius: .5rem; background: #1b1c23; text-align: center; font-size: 1.12rem; }
+    .intro { margin: 0 0 .8rem; padding: .7rem .8rem; border: 1px solid #30323a; border-radius: .5rem; background: #191a20; color: #bfc3cc; line-height: 1.45; text-align: center; }
+    .cards { display: grid; gap: 0; }
+    .card { display: flex; flex-direction: column; gap: .35rem; min-height: 6.8rem; padding: .8rem .55rem; border: 0; border-bottom: 1px solid #30323a; background: transparent; color: #dedee4; text-decoration: none; }
+    .card-title { display:flex; justify-content:space-between; align-items:flex-start; gap:.6rem; font-weight:700; font-size:1rem; }
+    .card p { margin:0; color:#aeb4bd; font-size:.84rem; line-height:1.4; }
+    .level { flex:none; padding:.18rem .4rem; border:1px solid #30323a; border-radius:.4rem; background:#191a20; font-size:.72rem; }
+    .level-normal { color:#aeb4bd; } .level-medium { color:#9cc9ff; } .level-hard { color:#ff7373; }
+    .drawer-layer { display:none; } .drawer-layer.is-open { display:block; }
+    .quiz-box { padding:1rem; border:1px solid #30323a; border-radius:.75rem; background:#17181e; }
+    .progress { margin-bottom:.75rem; color:#aeb4bd; font-size:.86rem; }
+    .word-card { display:grid; place-items:center; min-height:7rem; margin-bottom:.85rem; padding:1rem; border:1px solid #41444e; border-radius:.7rem; background:#20222a; text-align:center; }
+    .word-card strong { font-size:1.55rem; line-height:1.3; }
+    .answers { display:grid; gap:.55rem; }
+    .answer { min-height:3.1rem; padding:.7rem; border:1px solid #383a44; border-radius:.6rem; background:#22242b; color:#f1eff4; font:inherit; font-size:1rem; text-align:center; cursor:pointer; }
+    .answer:disabled { cursor:default; opacity:1; }
+    .answer.is-wrong { border-color:#ff7373; background:#542d35; color:#fff; }
+    .answer.is-right { border-color:#58c98a; background:#214b38; color:#fff; }
+    .next { display:block; min-width:9rem; min-height:2.9rem; margin:.85rem auto 0; padding:.65rem 1.1rem; border:0; border-radius:.55rem; background:#34314f; color:#fff; font:inherit; font-weight:700; }
+    .feedback { min-height:1.4rem; margin:.6rem 0 0; color:#bfc3cc; text-align:center; }
+    .result { text-align:center; }
+    .score { margin:.5rem 0 1rem; color:#9cc9ff; font-size:1.25rem; font-weight:700; }
+    .result-table-wrap { width:100%; overflow-x:auto; border:1px solid #30323a; border-radius:.65rem; }
+    .result-table { width:100%; border-collapse:collapse; text-align:left; font-size:.86rem; }
+    .result-table th,.result-table td { padding:.6rem .5rem; border-bottom:1px solid #30323a; vertical-align:top; }
+    .result-table th { background:#20222a; color:#dedee4; }
+    .result-table tr:last-child td { border-bottom:0; }
+    .result-table .good { color:#70d6a0; } .result-table .bad { color:#ff8989; }
+    .back-link { display:inline-flex; justify-content:center; margin-top:1rem; padding:.7rem 1rem; border-radius:.55rem; background:#34314f; color:#fff; text-decoration:none; font-weight:700; }
+    @media (max-width:24rem) { .result-table { font-size:.78rem; } .result-table th,.result-table td { padding:.5rem .35rem; } }
+  </style><link rel="stylesheet" href="../../../../shared-comments.css?v=20261129-comments-v1"/>
+  <link rel="stylesheet" href="../../../../comments-view.css?v=comments-view-v2" /><link rel="stylesheet" href="../../../quiz-social.css?v=quiz-social-v3"/></head><body>  <header class="top-navigation">
+    <button class="menu-button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side-menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="../../../../"><span class="blue">Мур</span><span class="yellow">Чо</span></a>
+    <nav class="top-actions" aria-label="Навігація">
+      <button aria-label="Пошук"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg></button>
+      <button aria-label="Створити допис"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></button>
+      <button aria-label="Сповіщення"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+      <button class="top-profile" aria-label="Профіль"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 22v-2a8 8 0 0 1 16 0v2"/></svg></button>
+    </nav>
+  </header>
+  <div class="drawer-layer" id="side-menu">
+    <button class="drawer-backdrop" aria-label="Закрити меню"></button>
+    <nav class="side-menu" aria-label="Основне меню">
+      <a href="../../../../" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l10-8 10 8M5 10v11h5v-7h4v7h5V10"/></svg>Головна</a>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Публікації<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../../../../#science">Наука</a><a href="../../../../#animals">Тварини</a></div></section>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Розваги<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../../../../quizzes/">Квізи</a><a href="../../../../tests/">Тести</a></div></section>
+    </nav>
+  </div><main><h2>Овочі: з української англійською</h2><p class="intro">Звичайний рівень · 10 слів. Тематичний квіз «овочі».</p><div id="quiz" class="quiz-box" aria-live="polite"></div><section id="quiz-engagement" class="quiz-engagement" hidden><div id="quiz-social-actions" class="quiz-social-actions" aria-label="Дії з квізом"></div><div id="comments"><div id="quiz-comments"></div></div></section><script type="application/json" id="quiz-config">{"id":"uk-to-en-vegetables","direction":"uk-to-en","expectedCount":10,"questions":[{"word":"морква","answers":["carrot","cabbage"],"correctAnswer":0},{"word":"картопля","answers":["tomato","potato"],"correctAnswer":1},{"word":"цибуля","answers":["onion","pepper"],"correctAnswer":0},{"word":"помідор","answers":["onion","tomato"],"correctAnswer":1},{"word":"огірок","answers":["cabbage","cucumber"],"correctAnswer":1},{"word":"капуста","answers":["tomato","cabbage"],"correctAnswer":1},{"word":"часник","answers":["garlic","pumpkin"],"correctAnswer":0},{"word":"перець","answers":["pepper","pumpkin"],"correctAnswer":0},{"word":"гарбуз","answers":["pumpkin","cabbage"],"correctAnswer":0},{"word":"буряк","answers":["beetroot","garlic"],"correctAnswer":0}]}</script><script src="../../../../shared-comments.js?v=20261129-comments-v1"></script>
+  <script src="../../../../comments-view.js?v=comments-view-v2"></script><script src="../../../quiz.js?v=quiz-actions-v3"></script></main><script>
+const menuButton=document.querySelector('.menu-button'),drawer=document.querySelector('.drawer-layer');const toggle=(open)=>{drawer.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open))};menuButton.addEventListener('click',()=>toggle(!drawer.classList.contains('is-open')));drawer.querySelector('.drawer-backdrop').addEventListener('click',()=>toggle(false));drawer.querySelectorAll('.menu-section-title').forEach((button)=>button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.nextElementSibling.hidden=!open;button.querySelector('.chevron').classList.toggle('is-open',open)}));
+</script></body></html>
