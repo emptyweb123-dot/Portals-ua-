@@ -69,7 +69,10 @@
   }
   function renderQuestion() {
     const question = config.questions[current]
-    root.innerHTML = `<div class="progress">Слово ${current + 1} з ${config.questions.length}</div><section class="word-card"><strong>${question.word}</strong></section><div class="answers" role="group" aria-label="Варіанти перекладу">${question.answers.map((answer, index) => `<button class="answer" type="button" data-answer="${index}">${answer}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p><div class="next-slot"></div>`
+    const isCountryQuiz = config.category === 'countries'
+    const promptLabel = isCountryQuiz ? 'Прапор' : 'Слово'
+    const answerLabel = isCountryQuiz ? 'Варіанти відповіді' : 'Варіанти перекладу'
+    root.innerHTML = `<div class="progress">${promptLabel} ${current + 1} з ${config.questions.length}</div><section class="word-card"><strong>${question.word}</strong></section><div class="answers" role="group" aria-label="${answerLabel}">${question.answers.map((answer, index) => `<button class="answer" type="button" data-answer="${index}">${answer}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p><div class="next-slot"></div>`
     root.querySelectorAll('[data-answer]').forEach((button) => button.addEventListener('click', () => {
       if (attempts[current]) return
       const picked = Number(button.dataset.answer)
@@ -95,13 +98,15 @@
   function renderResult() {
     const correctCount = attempts.filter((attempt) => attempt?.correct).length
     const percent = Math.round(correctCount / config.questions.length * 100)
+    const isCountryQuiz = config.category === 'countries'
+    const firstColumnLabel = isCountryQuiz ? 'Прапор' : 'Слово'
     const rows = config.questions.map((question, index) => {
       const attempt = attempts[index]
       const given = attempt ? question.answers[attempt.picked] : '—'
       const right = question.answers[question.correctAnswer]
       return `<tr><td>${index + 1}. ${question.word}</td><td class="${attempt?.correct ? 'good' : 'bad'}">${given}</td><td>${right}</td><td class="${attempt?.correct ? 'good' : 'bad'}">${attempt?.correct ? 'Правильно' : 'Помилка'}</td></tr>`
     }).join('')
-    root.innerHTML = `<section class="result"><div class="progress">Квіз завершено · ${config.questions.length} із ${config.questions.length}</div><h3>Твій результат</h3><p class="score">${correctCount} із ${config.questions.length} · ${percent}%</p><div class="result-table-wrap"><table class="result-table"><thead><tr><th>Слово</th><th>Твоя відповідь</th><th>Правильна відповідь</th><th>Результат</th></tr></thead><tbody>${rows}</tbody></table></div><a class="back-link" href="../">До квізів</a></section>`
+    root.innerHTML = `<section class="result"><div class="progress">Квіз завершено · ${config.questions.length} із ${config.questions.length}</div><h3>Твій результат</h3><p class="score">${correctCount} із ${config.questions.length} · ${percent}%</p><div class="result-table-wrap"><table class="result-table"><thead><tr><th>${firstColumnLabel}</th><th>Твоя відповідь</th><th>Правильна відповідь</th><th>Результат</th></tr></thead><tbody>${rows}</tbody></table></div><a class="back-link" href="../">До квізів</a></section>`
     renderSocialActions()
     if (commentsContainer) window.MurchoComments?.render(commentsContainer, engagement.comments)
     if (engagementContainer) engagementContainer.hidden = false

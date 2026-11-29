@@ -6,4 +6,5 @@ main > h2 { margin: 0 0 1rem; padding: 0; border: 0; border-radius: 0; backgroun
 .card p { margin: 0; color: #d1cfda; font-size: 1rem; line-height: 1.4; }
 .category-english, .category-en-to-uk { background: #34314f; }
 .category-uk-to-en { background: #203b42; }
+.category-countries { background: #32443b; }
 @media (min-width: 32rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
