@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#111216">
   <link rel="stylesheet" href="../shared-header.css">
   <style>
-    :root{color-scheme:dark;font-family:Arial,sans-serif;color:#f1eff4;background:#111216}*{box-sizing:border-box}body{margin:0;min-height:100vh}.page{width:min(100%,33rem);min-height:100vh;margin:auto;padding:calc(var(--app-header-height) + 1rem) .75rem 2rem}.page h1{margin:.3rem 0 .45rem;font-size:1.45rem}.intro{margin:0 0 1rem;color:#b8bac4;line-height:1.55}.card{display:block;overflow:hidden;border:1px solid #292b32;border-radius:.8rem;background:#17181e;color:inherit;text-decoration:none}.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111b38}.copy{padding:.9rem 1rem 1rem}.copy h2{margin:0 0 .45rem;font-size:1.15rem;line-height:1.3}.copy p{margin:0 0 .65rem;color:#c0c1ca;line-height:1.45}.copy span{color:#9699a5;font-size:.85rem}.drawer-layer{display:none}.drawer-layer.is-open{display:block}
+    :root{color-scheme:dark;font-family:Arial,sans-serif;color:#f1eff4;background:#111216}*{box-sizing:border-box}body{margin:0;min-height:100vh}.page{width:min(100%,33rem);min-height:100vh;margin:auto;padding:calc(var(--app-header-height) + 1rem) .75rem 2rem}.page h1{margin:.3rem 0 .45rem;font-size:1.45rem}.intro{margin:0 0 .5rem;color:#b8bac4;line-height:1.55}.article-list{display:grid}.article-row{padding:1rem .35rem .8rem;border-bottom:1px solid #30323a}.article-link{display:grid;grid-template-columns:minmax(0,1fr) 6rem;gap:.75rem;align-items:start;color:inherit;text-decoration:none}.article-link h2{margin:0;font-size:1.08rem;line-height:1.35;font-weight:700}.article-link img{display:block;width:6rem;height:6rem;object-fit:cover;border-radius:.65rem;background:#111b38}.article-date{display:block;margin-top:.7rem;color:#aeb4bd;font-size:.86rem}.article-link:active h2{color:#b9d7ff}.drawer-layer{display:none}.drawer-layer.is-open{display:block}
   </style>
 </head>
 <body>
@@ -32,10 +32,15 @@
   <main class="page">
     <h1>Наука</h1>
     <p class="intro">Цікаві явища та наукові пояснення простою мовою.</p>
-    <a class="card" href="./blue-sky/">
-      <img src="../images/blue-sky-science.svg" alt="Схема сонячного світла в атмосфері, через яку небо здається блакитним">
-      <div class="copy"><h2>Чому небо блакитне?</h2><p>Просте пояснення того, як сонячне світло взаємодіє з атмосферою Землі.</p><span>Наука · 4 хв читання</span></div>
-    </a>
+    <section class="article-list" aria-label="Статті з науки">
+      <article class="article-row">
+        <a class="article-link" href="./blue-sky/">
+          <h2>Чому небо блакитне? Просте пояснення розсіювання світла</h2>
+          <img src="../images/blue-sky-science.svg" alt="Схема сонячного світла, яке розсіюється в атмосфері Землі">
+        </a>
+        <time class="article-date" datetime="2026-11-29">29 листопада 2026</time>
+      </article>
+    </section>
   </main>
   <script>
     const menuButton=document.querySelector('.menu-button'),drawer=document.querySelector('.drawer-layer');const toggle=(open)=>{drawer.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open))};menuButton.addEventListener('click',()=>toggle(!drawer.classList.contains('is-open')));drawer.querySelector('.drawer-backdrop').addEventListener('click',()=>toggle(false));drawer.querySelectorAll('.menu-section-title').forEach((button)=>button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.nextElementSibling.hidden=!open;button.querySelector('.chevron').classList.toggle('is-open',open)}));
