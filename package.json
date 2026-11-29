@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "check": "tsc --noEmit",
-    "build": "vite build",
+    "build": "vite build && node scripts/inject-shared-menu.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
