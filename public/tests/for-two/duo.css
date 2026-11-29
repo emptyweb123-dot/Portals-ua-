@@ -2,6 +2,8 @@
 * { box-sizing: border-box; }
 body { min-height: 100vh; margin: 0; background: #111216; color: #f1eff4; font-family: inherit; }
 main.duo-page { max-width: 42rem; padding-top: calc(var(--app-header-height) + .75rem); }
+/* Match the psychological-test page gutter, whose main container already has horizontal padding. */
+main.duo-page #duo-quiz .shared-comments { width: min(calc(100% - 1.5rem), 36rem); }
 .drawer-layer { display: none; }
 .drawer-layer.is-open { display: block; }
 main.duo-page h2 { margin: 0 0 .55rem; padding: .65rem .75rem; border: 1px solid #41444e; border-radius: .45rem; background: #1b1c23; text-align: center; }
