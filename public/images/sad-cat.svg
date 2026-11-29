@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 340" role="img" aria-labelledby="title desc">
+  <title id="title">Сумний котик</title>
+  <desc id="desc">Синьо-жовтий котик із сумними очима та сльозами</desc>
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#101e61"/><stop offset="1" stop-color="#080d2d"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#75baff"/><stop offset="1" stop-color="#2877f4"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- ears and silhouette -->
+    <path d="M61 153 47 38l106 65Q180 90 207 102L313 38l-14 116q24 35 24 78 0 79-143 82Q37 312 37 232q0-46 24-79Z" fill="url(#fur)" stroke="#06103c" stroke-width="9"/>
+    <path d="m61 143-8-82 74 48m172 34 8-82-74 48" fill="none" stroke="url(#blue)" stroke-width="8"/>
+    <path d="m68 132 42-22-30 39m212-17-42-22 30 39" fill="none" stroke="#f2ca4b" stroke-width="7"/>
+    <!-- cheeks and brow fur -->
+    <path d="M74 207q22-33 48-30m164 30q-22-33-48-30" fill="none" stroke="#3489ff" stroke-width="8"/>
+    <path d="M106 154q27-22 57-6m34 0q30-16 57 6" fill="none" stroke="#f3cc50" stroke-width="8"/>
+    <!-- eyes -->
+    <path d="M91 190q20-29 47-25 26 3 33 30-2 37-39 39-34-2-41-44Z" fill="#0b143b" stroke="url(#blue)" stroke-width="7"/>
+    <path d="M190 195q7-27 33-30 27-4 47 25-7 42-41 44-37-2-39-39Z" fill="#0b143b" stroke="url(#blue)" stroke-width="7"/>
+    <ellipse cx="137" cy="204" rx="17" ry="21" fill="#f3cc50"/><ellipse cx="223" cy="204" rx="17" ry="21" fill="#f3cc50"/>
+    <ellipse cx="140" cy="199" rx="10" ry="14" fill="#080d2d"/><ellipse cx="220" cy="199" rx="10" ry="14" fill="#080d2d"/>
+    <circle cx="143" cy="194" r="4" fill="#fff" stroke="none"/><circle cx="223" cy="194" r="4" fill="#fff" stroke="none"/>
+    <!-- tears -->
+    <path d="M104 239q-14 20 0 27 14-7 0-27Zm152 0q-14 20 0 27 14-7 0-27Z" fill="#72d7ff" stroke="#2a8ff0" stroke-width="3"/>
+    <!-- muzzle, nose and sad mouth -->
+    <path d="M124 246q20-15 42 0m28 0q22-15 42 0" fill="none" stroke="#f2ca4b" stroke-width="5"/>
+    <path d="m166 235 14-9 14 9-14 11Z" fill="#f2ca4b" stroke="#07103a" stroke-width="3"/>
+    <path d="M180 246v13m0 0q-13 0-21 12m21-12q13 0 21 12" fill="none" stroke="#f2ca4b" stroke-width="5"/>
+    <!-- whiskers -->
+    <path d="m120 257-45-9m44 20-49 5m170-16 45-9m-44 20 49 5" fill="none" stroke="#f2ca4b" stroke-width="3.5"/>
+    <!-- collar and little charm -->
+    <path d="M99 291q81 33 162 0" fill="none" stroke="url(#blue)" stroke-width="8"/>
+    <path d="m169 304 11-8 11 8-11 19Z" fill="#f2ca4b" stroke="#07103a" stroke-width="3"/>
+  </g>
+</svg>
