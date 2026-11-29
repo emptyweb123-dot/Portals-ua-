@@ -140,13 +140,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
           <span>Поділитися</span><span data-count="shares">${engagement.shares}</span>
         </button>
-      </div>
-      <section class="duo-comments" aria-labelledby="duo-comments-title">
-        <h3 id="duo-comments-title">Коментарі <span data-count="comments">${engagement.comments}</span></h3>
-        <p>Коментувати можуть лише авторизовані користувачі. Увійдіть до облікового запису, щоб залишити коментар.</p>
-        <textarea aria-label="Текст коментаря" placeholder="Напишіть коментар…" disabled></textarea>
-        <button type="button" disabled>Надіслати</button>
-      </section>`
+      </div>`
+    window.MurchoComments?.render(root, engagement.comments)
     root.querySelector('[data-action="like"]').addEventListener('click', (event) => {
       const button = event.currentTarget
       engagement.liked = !engagement.liked

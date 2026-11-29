@@ -1,0 +1,16 @@
+.shared-comments {
+  display: grid;
+  width: min(100%, 36rem);
+  gap: .65rem;
+  margin: .5rem auto 0;
+  padding: .75rem;
+  border: 1px solid #292b32;
+  border-radius: .75rem;
+  background: #17181e;
+}
+
+.shared-comments h3 { margin: 0; font-size: 1.1rem; }
+.shared-comments p { margin: 0; color: #9da3ae; font-size: .9rem; line-height: 1.45; }
+.shared-comments textarea { width: 100%; min-height: 5rem; max-width: 100%; resize: vertical; padding: .75rem; border: 1px solid #30323a; border-radius: .6rem; background: #191a20; color: #bfc3cc; font: inherit; }
+.shared-comments button { justify-self: end; min-height: 2.5rem; padding: .55rem .9rem; border: 0; border-radius: .5rem; background: #34314f; color: #fff; font: inherit; font-weight: 600; }
+.shared-comments :disabled { opacity: .55; }
