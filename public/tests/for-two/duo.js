@@ -9,8 +9,46 @@
   let firstPlayer = ''
   let turn = 0
   let questionIndex = 0
+  let phase = 'setup'
   const answers = { boy: [], girl: [] }
   const playerOrder = []
+  const progressKey = `murcho-duo-progress:${testId}`
+
+  function saveProgress() {
+    try { localStorage.setItem(progressKey, JSON.stringify({ version: 1, phase, firstPlayer, turn, questionIndex, answers })) } catch { /* Тест залишається доступним без сховища. */ }
+  }
+
+  function clearProgress() {
+    try { localStorage.removeItem(progressKey) } catch { /* Тест залишається доступним без сховища. */ }
+  }
+
+  function restoreProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(progressKey) || 'null')
+      if (saved?.version !== 1 || !['boy', 'girl'].includes(saved.firstPlayer) || !['setup', 'question', 'handoff'].includes(saved.phase)) return false
+      const restoredAnswers = { boy: saved.answers?.boy, girl: saved.answers?.girl }
+      if (!Array.isArray(restoredAnswers.boy) || !Array.isArray(restoredAnswers.girl)) return false
+      for (const player of ['boy', 'girl']) {
+        if (restoredAnswers[player].length > test.questionCount || restoredAnswers[player].some((answer, index) => !Number.isInteger(answer) || answer < 0 || answer >= test.questions[index]?.answers.length)) return false
+      }
+      firstPlayer = saved.firstPlayer
+      playerOrder.splice(0, playerOrder.length, firstPlayer, firstPlayer === 'boy' ? 'girl' : 'boy')
+      answers.boy = [...restoredAnswers.boy]
+      answers.girl = [...restoredAnswers.girl]
+      phase = saved.phase
+      turn = Number.isInteger(saved.turn) ? saved.turn : 0
+      questionIndex = Number.isInteger(saved.questionIndex) ? saved.questionIndex : 0
+      const first = playerOrder[0]
+      const second = playerOrder[1]
+      if (phase === 'setup') return answers.boy.length === 0 && answers.girl.length === 0
+      if (phase === 'handoff') return turn === 0 && questionIndex === test.questionCount - 1 && answers[first].length === test.questionCount && answers[second].length === 0
+      if (questionIndex < 0 || questionIndex >= test.questionCount) return false
+      return turn === 0
+        ? answers[first].length === questionIndex && answers[second].length === 0
+        : turn === 1 && answers[first].length === test.questionCount && answers[second].length === questionIndex
+    } catch { /* Почни тест спочатку, якщо збережений прогрес пошкоджено. */ }
+    return false
+  }
 
   function loadEngagement() {
     try {
@@ -47,18 +85,26 @@
         <button class="duo-primary" type="button" id="start-first" hidden>Почати тест</button>
       </section>`
     const start = root.querySelector('#start-first')
-    root.querySelectorAll('[data-player]').forEach((button) => button.addEventListener('click', () => {
-      firstPlayer = button.dataset.player
-      root.querySelectorAll('[data-player]').forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)))
-      start.hidden = false
-    }))
+    root.querySelectorAll('[data-player]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.player === firstPlayer))
+      button.addEventListener('click', () => {
+        firstPlayer = button.dataset.player
+        phase = 'setup'
+        root.querySelectorAll('[data-player]').forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)))
+        start.hidden = false
+        saveProgress()
+      })
+    })
+    start.hidden = !firstPlayer
     start.addEventListener('click', () => {
       if (!firstPlayer) return
       playerOrder.splice(0, playerOrder.length, firstPlayer, firstPlayer === 'boy' ? 'girl' : 'boy')
       turn = 0
       questionIndex = 0
+      phase = 'question'
       answers.boy = []
       answers.girl = []
+      saveProgress()
       renderQuestion()
     })
   }
@@ -80,11 +126,16 @@
       answers[player].push(Number(button.dataset.answer))
       if (questionIndex < test.questions.length - 1) {
         questionIndex += 1
+        phase = 'question'
+        saveProgress()
         renderQuestion()
         root.querySelector('#duo-question').focus()
       } else if (turn === 0) {
+        phase = 'handoff'
+        saveProgress()
         renderHandoff()
       } else {
+        clearProgress()
         renderResults()
       }
     }))
@@ -101,11 +152,14 @@
     root.querySelector('.duo-primary').addEventListener('click', () => {
       turn = 1
       questionIndex = 0
+      phase = 'question'
+      saveProgress()
       renderQuestion()
     })
   }
 
   function renderResults() {
+    clearProgress()
     const matches = answers.boy.reduce((sum, answer, index) => sum + Number(answer === answers.girl[index]), 0)
     const percent = Math.round((matches / test.questionCount) * 100)
     let summary
@@ -178,7 +232,20 @@
       document.title = `${test.title} — Тести для двох — МурЧо`
       page.querySelector('h2').textContent = test.title
       page.querySelector('.duo-intro').textContent = test.description
-      renderSetup()
+      const restored = restoreProgress()
+      if (!restored) {
+        clearProgress()
+        firstPlayer = ''
+        turn = 0
+        questionIndex = 0
+        phase = 'setup'
+        answers.boy = []
+        answers.girl = []
+        playerOrder.length = 0
+        renderSetup()
+      } else if (phase === 'handoff') renderHandoff()
+      else if (phase === 'question') renderQuestion()
+      else renderSetup()
     } catch {
       root.innerHTML = '<p class="duo-error">Не вдалося завантажити тест. Оновіть сторінку й спробуйте ще раз.</p>'
     }

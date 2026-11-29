@@ -15,6 +15,31 @@
   let current = 0
   const selected = Array(config.questions.length).fill(null)
   const engagementKey = `murcho-test-engagement:${config.id}`
+  const progressKey = `murcho-test-progress:${config.id}`
+
+  function saveProgress() {
+    try { localStorage.setItem(progressKey, JSON.stringify({ version: 1, current, selected })) } catch { /* Тест працює і без сховища. */ }
+  }
+
+  function clearProgress() {
+    try { localStorage.removeItem(progressKey) } catch { /* Тест працює і без сховища. */ }
+  }
+
+  function restoreProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(progressKey) || 'null')
+      if (saved?.version !== 1 || !Array.isArray(saved.selected) || saved.selected.length !== selected.length) return
+      saved.selected.forEach((answer, index) => {
+        if (Number.isInteger(answer) && answer >= 0 && answer < config.questions[index].answers.length) selected[index] = answer
+      })
+      current = Number.isInteger(saved.current) ? Math.max(0, Math.min(saved.current, config.questions.length)) : 0
+      for (let index = 0; index < current; index += 1) {
+        if (selected[index] === null) { current = index; break }
+      }
+    } catch { /* Почни тест спочатку, якщо збережений прогрес пошкоджено. */ }
+  }
+
+  restoreProgress()
 
   function getEngagement() {
     try {
@@ -56,12 +81,14 @@
         return
       }
       current += 1
+      saveProgress()
       renderQuestion()
       root.querySelector('#question-text').focus()
     }))
   }
 
   function renderResult() {
+    clearProgress()
     let outcome
     let score = 0
     if (config.mode === 'scored') {
@@ -122,5 +149,6 @@
     })
   }
 
-  renderQuestion()
+  if (current < config.questions.length) renderQuestion()
+  else renderResult()
 })()

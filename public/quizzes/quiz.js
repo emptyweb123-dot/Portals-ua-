@@ -17,6 +17,32 @@
   let advanceTimer = null
   const attempts = Array(config.questions.length).fill(null)
   const engagementKey = `murcho-quiz-engagement:${config.id}`
+  const progressKey = `murcho-quiz-progress:${config.id}`
+
+  function saveProgress(savedCurrent = current) {
+    try { localStorage.setItem(progressKey, JSON.stringify({ version: 1, current: savedCurrent, attempts })) } catch { /* Квіз працює і без сховища. */ }
+  }
+
+  function clearProgress() {
+    try { localStorage.removeItem(progressKey) } catch { /* Квіз працює і без сховища. */ }
+  }
+
+  function restoreProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(progressKey) || 'null')
+      if (saved?.version !== 1 || !Array.isArray(saved.attempts) || saved.attempts.length !== attempts.length) return
+      saved.attempts.forEach((attempt, index) => {
+        if (!attempt || !Number.isInteger(attempt.picked) || attempt.picked < 0 || attempt.picked >= config.questions[index].answers.length) return
+        attempts[index] = { picked: attempt.picked, correct: attempt.picked === config.questions[index].correctAnswer }
+      })
+      current = Number.isInteger(saved.current) ? Math.max(0, Math.min(saved.current, config.questions.length)) : 0
+      for (let index = 0; index < current; index += 1) {
+        if (!attempts[index]) { current = index; break }
+      }
+    } catch { /* Почни квіз спочатку, якщо збережений прогрес пошкоджено. */ }
+  }
+
+  restoreProgress()
 
   function getEngagement() {
     try {
@@ -73,11 +99,8 @@
     const promptLabel = isCountryQuiz ? 'Прапор' : 'Слово'
     const answerLabel = isCountryQuiz ? 'Варіанти відповіді' : 'Варіанти перекладу'
     root.innerHTML = `<div class="progress">${promptLabel} ${current + 1} з ${config.questions.length}</div><section class="word-card"><strong>${question.word}</strong></section><div class="answers" role="group" aria-label="${answerLabel}">${question.answers.map((answer, index) => `<button class="answer" type="button" data-answer="${index}">${answer}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p><div class="next-slot"></div>`
-    root.querySelectorAll('[data-answer]').forEach((button) => button.addEventListener('click', () => {
-      if (attempts[current]) return
-      const picked = Number(button.dataset.answer)
+    function showAttempt(picked) {
       const correct = question.correctAnswer
-      attempts[current] = { picked, correct: picked === correct }
       root.querySelectorAll('[data-answer]').forEach((option, index) => {
         option.disabled = true
         if (index === correct) option.classList.add('is-right')
@@ -92,10 +115,20 @@
         root.querySelector('.next-slot').innerHTML = '<button class="next" type="button">Далі</button>'
         root.querySelector('.next').addEventListener('click', next)
       }
+    }
+
+    root.querySelectorAll('[data-answer]').forEach((button) => button.addEventListener('click', () => {
+      if (attempts[current]) return
+      const picked = Number(button.dataset.answer)
+      attempts[current] = { picked, correct: picked === question.correctAnswer }
+      saveProgress(attempts[current].correct ? current + 1 : current)
+      showAttempt(picked)
     }))
+    if (attempts[current]) showAttempt(attempts[current].picked)
   }
 
   function renderResult() {
+    clearProgress()
     const correctCount = attempts.filter((attempt) => attempt?.correct).length
     const percent = Math.round(correctCount / config.questions.length * 100)
     const isCountryQuiz = config.category === 'countries'
@@ -115,9 +148,12 @@
   function next() {
     if (advanceTimer) clearTimeout(advanceTimer)
     current += 1
-    if (current < config.questions.length) renderQuestion()
-    else renderResult()
+    if (current < config.questions.length) {
+      saveProgress()
+      renderQuestion()
+    } else renderResult()
   }
 
-  renderQuestion()
+  if (current < config.questions.length) renderQuestion()
+  else renderResult()
 })()
