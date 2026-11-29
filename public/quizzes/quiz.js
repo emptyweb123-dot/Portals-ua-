@@ -6,7 +6,8 @@
   let config
   try {
     config = JSON.parse(configNode.textContent)
-    if (!Array.isArray(config.questions) || config.questions.length !== config.expectedCount || config.questions.some((question) => !question.word || !Array.isArray(question.answers) || question.answers.length !== 4 || !Number.isInteger(question.correctAnswer) || question.correctAnswer < 0 || question.correctAnswer > 3)) throw new Error()
+    const answerCount = config.expectedCount <= 10 ? 2 : config.expectedCount <= 25 ? 3 : null
+    if (!Array.isArray(config.questions) || config.questions.length !== config.expectedCount || config.questions.some((question) => !question.word || !Array.isArray(question.answers) || (answerCount ? question.answers.length !== answerCount : question.answers.length < 4 || question.answers.length > 6) || !Number.isInteger(question.correctAnswer) || question.correctAnswer < 0 || question.correctAnswer >= question.answers.length)) throw new Error()
   } catch {
     root.innerHTML = '<p class="feedback">Не вдалося завантажити квіз. Онови сторінку й спробуй ще раз.</p>'
     return
@@ -36,8 +37,8 @@
   }
 
   const engagement = getEngagement()
+  const engagementContainer = document.querySelector('#quiz-engagement')
   const commentsContainer = document.querySelector('#quiz-comments')
-  if (commentsContainer) window.MurchoComments?.render(commentsContainer, engagement.comments)
 
   function renderSocialActions() {
     const actions = document.querySelector('#quiz-social-actions')
@@ -66,8 +67,6 @@
       } catch { /* Натискання враховане, навіть якщо поширення скасували. */ }
     })
   }
-  renderSocialActions()
-
   function renderQuestion() {
     const question = config.questions[current]
     root.innerHTML = `<div class="progress">Слово ${current + 1} з ${config.questions.length}</div><section class="word-card"><strong>${question.word}</strong></section><div class="answers" role="group" aria-label="Варіанти перекладу">${question.answers.map((answer, index) => `<button class="answer" type="button" data-answer="${index}">${answer}</button>`).join('')}</div><p class="feedback" aria-live="polite"></p><div class="next-slot"></div>`
@@ -103,6 +102,9 @@
       return `<tr><td>${index + 1}. ${question.word}</td><td class="${attempt?.correct ? 'good' : 'bad'}">${given}</td><td>${right}</td><td class="${attempt?.correct ? 'good' : 'bad'}">${attempt?.correct ? 'Правильно' : 'Помилка'}</td></tr>`
     }).join('')
     root.innerHTML = `<section class="result"><div class="progress">Квіз завершено · ${config.questions.length} із ${config.questions.length}</div><h3>Твій результат</h3><p class="score">${correctCount} із ${config.questions.length} · ${percent}%</p><div class="result-table-wrap"><table class="result-table"><thead><tr><th>Слово</th><th>Твоя відповідь</th><th>Правильна відповідь</th><th>Результат</th></tr></thead><tbody>${rows}</tbody></table></div><a class="back-link" href="../">До квізів</a></section>`
+    renderSocialActions()
+    if (commentsContainer) window.MurchoComments?.render(commentsContainer, engagement.comments)
+    if (engagementContainer) engagementContainer.hidden = false
   }
 
   function next() {
