@@ -1,0 +1,13 @@
+.quiz-card-item { display: flex; flex-direction: column; gap: .25rem; }
+.card-main { display: flex; flex-direction: column; gap: .25rem; color: #dedee4; text-decoration: none; }
+.card-main:active { color: #fff; }
+.card-actions { display: flex; align-items: center; gap: 1.8rem; margin-top: auto; padding-top: .7rem; }
+.card-action { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem 0; border: 0; background: transparent; color: #aeb4bd; font: inherit; font-size: .82rem; line-height: 1; text-decoration: none; cursor: pointer; }
+.card-action svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.card-action[aria-pressed="true"] { color: #ff8da1; }
+.quiz-social-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; padding: .75rem .15rem; }
+.quiz-social-action { display: inline-flex; min-width: 0; min-height: 2.75rem; align-items: center; justify-content: center; gap: .32rem; padding: .35rem .15rem; border: 0; background: transparent; color: #bfc3cc; font: inherit; font-size: .82rem; text-decoration: none; }
+.quiz-social-action svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.quiz-social-action[aria-pressed="true"] { color: #ff8da1; }
+.quiz-social-action:focus-visible, .card-action:focus-visible { outline: 2px solid #65a9ff; outline-offset: 3px; }
+@media (max-width: 24rem) { .quiz-social-actions { gap: .35rem; } .quiz-social-action { flex-wrap: wrap; gap: .2rem; font-size: .72rem; } }
