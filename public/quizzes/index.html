@@ -32,7 +32,7 @@
     .result-table .good { color:#70d6a0; } .result-table .bad { color:#ff8989; }
     .back-link { display:inline-flex; justify-content:center; margin-top:1rem; padding:.7rem 1rem; border-radius:.55rem; background:#34314f; color:#fff; text-decoration:none; font-weight:700; }
     @media (max-width:24rem) { .result-table { font-size:.78rem; } .result-table th,.result-table td { padding:.5rem .35rem; } }
-  </style></head><body>  <header class="top-navigation">
+  </style><link rel="stylesheet" href="./category-cards.css"/></head><body>  <header class="top-navigation">
     <button class="menu-button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side-menu"><span></span><span></span><span></span></button>
     <a class="brand" href="../"><span class="blue">Мур</span><span class="yellow">Чо</span></a>
     <nav class="top-actions" aria-label="Навігація">
@@ -49,6 +49,6 @@
       <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Публікації<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../#science">Наука</a><a href="../#animals">Тварини</a></div></section>
       <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Розваги<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../quizzes/">Квізи</a><a href="../tests/">Тести</a></div></section>
     </nav>
-  </div><main><h2>Квізи</h2><nav class="cards" aria-label="Категорії квізів"><a class="card" href="./english/"><span class="card-title">Англійська <span class="level level-medium">Слова та переклад</span></span><p>Перевіряй знання англійських слів у двох напрямках перекладу.</p></a></nav></main><script>
+  </div><main><h2>Квізи</h2><nav class="cards" aria-label="Категорії квізів"><a class="card category-english" href="./english/"><span class="card-title">Англійська</span><p>Перевіряй знання англійських слів у двох напрямках перекладу.</p></a></nav></main><script>
 const menuButton=document.querySelector('.menu-button'),drawer=document.querySelector('.drawer-layer');const toggle=(open)=>{drawer.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open))};menuButton.addEventListener('click',()=>toggle(!drawer.classList.contains('is-open')));drawer.querySelector('.drawer-backdrop').addEventListener('click',()=>toggle(false));drawer.querySelectorAll('.menu-section-title').forEach((button)=>button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.nextElementSibling.hidden=!open;button.querySelector('.chevron').classList.toggle('is-open',open)}));
 </script></body></html>
