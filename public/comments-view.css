@@ -1,0 +1,6 @@
+.comments-page { width: min(100%, 42rem); margin: 0 auto; padding: calc(var(--app-header-height) + .75rem) .75rem 1.5rem; }
+.comments-page-heading { padding: .8rem; border: 1px solid #30323a; border-radius: .75rem; background: #17181e; text-align: center; }
+.comments-page-heading h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.comments-page-heading p { margin: 0; color: #bfc3cc; line-height: 1.5; }
+.comments-page-back { display: flex; width: fit-content; min-height: 2.75rem; align-items: center; justify-content: center; margin: .85rem auto 1rem; padding: .55rem 1rem; border-radius: .55rem; background: #34314f; color: #fff; font-weight: 700; text-decoration: none; }
+.comments-page #comments { width: 100%; }

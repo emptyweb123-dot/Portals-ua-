@@ -31,7 +31,7 @@
     .test-card .difficulty-hard { color: #ff7373; }
     .test-card-main:active { color: #fff; }
     .test-card-actions { display: flex; align-items: center; gap: 2rem; margin-top: auto; padding-top: .8rem; }
-    .social-action { display: inline-flex; align-items: center; gap: .35rem; padding: .1rem 0; border: 0; background: transparent; color: #aeb4bd; font: inherit; font-size: .8rem; line-height: 1; }
+    .social-action { display: inline-flex; align-items: center; gap: .35rem; padding: .1rem 0; border: 0; background: transparent; color: #aeb4bd; font: inherit; font-size: .8rem; line-height: 1; text-decoration: none; }
     .social-action svg { width: 1.15rem; height: 1.15rem; flex: none; }
     .social-action:disabled { opacity: 1; }
     .drawer-layer { display: none; }
@@ -84,7 +84,7 @@
         <a class="test-card-main" href="./energy/"><span class="test-card-heading"><strong>Як ти відновлюєш сили?</strong><span class="difficulty difficulty-normal">Звичайний</span></span><span>10 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./energy/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>
@@ -92,7 +92,7 @@
         <a class="test-card-main" href="./decisions/"><span class="test-card-heading"><strong>Твій стиль ухвалення рішень</strong><span class="difficulty difficulty-medium">Середній</span></span><span>25 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./decisions/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>
@@ -100,7 +100,7 @@
         <a class="test-card-main" href="./change-style/"><span class="test-card-heading"><strong>Як ти реагуєш на зміни?</strong><span class="difficulty difficulty-hard">Складний</span></span><span>35 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./change-style/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>
@@ -108,7 +108,7 @@
         <a class="test-card-main" href="./rest-rhythm/"><span class="test-card-heading"><strong>Як ти відновлюєшся у вихідні?</strong><span class="difficulty difficulty-normal">Звичайний</span></span><span>10 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./rest-rhythm/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>
@@ -116,7 +116,7 @@
         <a class="test-card-main" href="./conversation-style/"><span class="test-card-heading"><strong>Як ти зазвичай спілкуєшся?</strong><span class="difficulty difficulty-normal">Звичайний</span></span><span>10 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./conversation-style/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>
@@ -124,7 +124,7 @@
         <a class="test-card-main" href="./change-attitude/"><span class="test-card-heading"><strong>Як ти зустрічаєш зміни?</strong><span class="difficulty difficulty-normal">Звичайний</span></span><span>10 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./change-attitude/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>
@@ -132,7 +132,7 @@
         <a class="test-card-main" href="./relationship-style/"><span class="test-card-heading"><strong>Як ти будуєш стосунки з людьми?</strong><span class="difficulty difficulty-medium">Середній</span></span><span>15 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./relationship-style/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>
@@ -140,7 +140,7 @@
         <a class="test-card-main" href="./motivation-map/"><span class="test-card-heading"><strong>Що підтримує твою мотивацію?</strong><span class="difficulty difficulty-medium">Середній</span></span><span>15 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./motivation-map/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>
@@ -148,7 +148,7 @@
         <a class="test-card-main" href="./stress-response/"><span class="test-card-heading"><strong>Як ти долаєш напружені моменти?</strong><span class="difficulty difficulty-medium">Середній</span></span><span>15 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./stress-response/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>
@@ -156,7 +156,7 @@
         <a class="test-card-main" href="./team-role/"><span class="test-card-heading"><strong>Як ти проявляєш себе в команді?</strong><span class="difficulty difficulty-hard">Складний</span></span><span>26 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./team-role/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>
@@ -164,7 +164,7 @@
         <a class="test-card-main" href="./personal-boundaries/"><span class="test-card-heading"><strong>Як ти встановлюєш особисті межі?</strong><span class="difficulty difficulty-hard">Складний</span></span><span>26 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./personal-boundaries/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>
@@ -172,7 +172,7 @@
         <a class="test-card-main" href="./complex-tasks/"><span class="test-card-heading"><strong>Як ти організовуєш складні справи?</strong><span class="difficulty difficulty-hard">Складний</span></span><span>26 запитань</span></a>
         <div class="test-card-actions" aria-label="Дії з тестом">
           <button class="social-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
-          <button class="social-action" type="button" aria-label="Коментарі" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></button>
+          <a class="social-action" href="./complex-tasks/?view=comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
           <button class="social-action" type="button" aria-label="Надіслати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
         </div>
       </article>

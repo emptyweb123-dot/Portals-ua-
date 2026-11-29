@@ -48,12 +48,12 @@
       actions.className = 'duo-card-actions'
       actions.setAttribute('aria-label', 'Дії з тестом')
       for (const [key, label] of [['likes', 'Вподобати'], ['comments', 'Коментарі'], ['shares', 'Надіслати']]) {
-        const button = document.createElement('button')
-        button.type = 'button'
-        button.disabled = true
-        button.setAttribute('aria-label', `${label}, ${counts[key]}`)
-        button.innerHTML = `${icon[key]}<span>${counts[key]}</span>`
-        actions.append(button)
+        const action = key === 'comments' ? document.createElement('a') : document.createElement('button')
+        if (key === 'comments') action.href = `./${test.id}/?view=comments`
+        else { action.type = 'button'; action.disabled = true }
+        action.setAttribute('aria-label', `${label}, ${counts[key]}`)
+        action.innerHTML = `${icon[key]}<span>${counts[key]}</span>`
+        actions.append(action)
       }
       card.append(link, actions)
       list.append(card)
