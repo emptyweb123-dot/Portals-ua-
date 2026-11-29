@@ -2,8 +2,8 @@
   if (new URLSearchParams(location.search).get('view') !== 'comments') return
 
   const main = document.querySelector('main')
-  const heading = main?.querySelector('h2')
-  const description = main?.querySelector('.intro, .quiz-intro, .duo-intro')
+  const heading = main?.querySelector('h1, h2')
+  const description = main?.querySelector('.intro, .quiz-intro, .duo-intro, .description')
   if (!main || !heading) return
 
   let quizId = ''
@@ -11,9 +11,10 @@
     const config = JSON.parse(document.querySelector('#quiz-config')?.textContent || '{}')
     quizId = config.id || ''
   } catch { /* Use the page's data attribute when no quiz config exists. */ }
-  const id = quizId || main.dataset.testId || ''
+  const isArticle = location.pathname.includes('/science/')
+  const id = quizId || main.dataset.testId || main.dataset.articleId || ''
   const isQuiz = location.pathname.includes('/quizzes/')
-  const storageKey = `murcho-${isQuiz ? 'quiz' : 'test'}-engagement:${id}`
+  const storageKey = `murcho-${isQuiz ? 'quiz' : isArticle ? 'article' : 'test'}-engagement:${id}`
   let count = 0
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '{}')
@@ -22,7 +23,7 @@
 
   const title = heading.textContent.trim()
   const summary = description?.textContent.trim() || ''
-  const backLabel = isQuiz ? 'До квізу' : 'До тесту'
+  const backLabel = isQuiz ? 'До квізів' : isArticle ? 'До публікації' : 'До тестів'
   main.classList.add('comments-page')
   main.replaceChildren()
 

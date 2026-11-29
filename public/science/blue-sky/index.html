@@ -6,6 +6,8 @@
   <meta name="description" content="Чому небо здається блакитним? Коротко й зрозуміло пояснюємо, як сонячне світло розсіюється в атмосфері Землі.">
   <meta name="theme-color" content="#111216">
   <link rel="stylesheet" href="../../shared-header.css">
+  <link rel="stylesheet" href="../../shared-comments.css?v=20261129-comments-v1">
+  <link rel="stylesheet" href="../../comments-view.css?v=comments-view-v1">
   <style>
     :root{color-scheme:dark;font-family:Arial,sans-serif;color:#f1eff4;background:#111216}*{box-sizing:border-box}body{margin:0;min-height:100vh}.page{width:min(100%,33rem);margin:auto;padding:calc(var(--app-header-height) + .8rem) .75rem 2.5rem}.back{display:inline-block;margin:.25rem 0 .7rem;color:#80b7ff;text-decoration:none}.page h1{margin:0 0 .5rem;font-size:1.55rem;line-height:1.25}.description{margin:0 0 .65rem;color:#b8bac4;font-size:1rem;line-height:1.55}.meta{color:#9699a5;font-size:.86rem}.hero{display:block;width:100%;margin:1rem 0 1.1rem;border:1px solid #292b32;border-radius:.8rem;background:#111b38}.body-copy{color:#dedee4;font-size:1rem;line-height:1.72}.body-copy p{margin:0 0 1rem}.body-copy h2{margin:1.35rem 0 .45rem;font-size:1.18rem;line-height:1.35}.drawer-layer{display:none}.drawer-layer.is-open{display:block}
   </style>
@@ -29,7 +31,7 @@
       <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Розваги<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../../quizzes/">Квізи</a><a href="../../tests/">Тести</a></div></section>
     </nav>
   </div>
-  <main class="page">
+  <main class="page" data-article-id="blue-sky">
     <a class="back" href="../">← До категорії «Наука»</a>
     <article>
       <h1>Чому небо блакитне?</h1>
@@ -51,5 +53,7 @@
   <script>
     const menuButton=document.querySelector('.menu-button'),drawer=document.querySelector('.drawer-layer');const toggle=(open)=>{drawer.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open))};menuButton.addEventListener('click',()=>toggle(!drawer.classList.contains('is-open')));drawer.querySelector('.drawer-backdrop').addEventListener('click',()=>toggle(false));drawer.querySelectorAll('.menu-section-title').forEach((button)=>button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.nextElementSibling.hidden=!open;button.querySelector('.chevron').classList.toggle('is-open',open)}));
   </script>
+  <script src="../../shared-comments.js?v=20261129-comments-v1"></script>
+  <script src="../../comments-view.js?v=comments-view-v1"></script>
 </body>
 </html>
