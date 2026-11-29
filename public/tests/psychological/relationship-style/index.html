@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="uk-UA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111216" />
+  <title>Як ти будуєш стосунки з людьми? — МурЧо</title>
+  <meta name="description" content="Досліди, що допомагає тобі зближуватися з людьми та підтримувати доброзичливе спілкування." />
+  <link rel="stylesheet" href="../../../shared-header.css" />
+  <link rel="stylesheet" href="../../../shared-comments.css?v=20261129-comments-v1" />
+  <link rel="stylesheet" href="../quiz.css?v=engagement-20261128" />
+  <link rel="manifest" href="../../../manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="../../../icons/murchо-192.png" />
+  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; color: #f1eff4; background: #111216; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; }
+    main { max-width: 42rem; margin: 0 auto; padding: calc(var(--app-header-height) + .75rem) .75rem 1rem; }
+    h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+    .drawer-layer { display: none; } .drawer-layer.is-open { display: block; }
+  </style>
+</head>
+<body>
+  <header class="top-navigation">
+    <button class="menu-button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side-menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="../../../"><span class="blue">Мур</span><span class="yellow">Чо</span></a>
+    <nav class="top-actions" aria-label="Навігація">
+      <button aria-label="Пошук"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg></button>
+      <button aria-label="Створити допис"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></button>
+      <button aria-label="Сповіщення"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+      <button class="top-profile" aria-label="Профіль"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 22v-2a8 8 0 0 1 16 0v2"/></svg></button>
+    </nav>
+  </header>
+  <div class="drawer-layer" id="side-menu">
+    <button class="drawer-backdrop" aria-label="Закрити меню"></button>
+    <nav class="side-menu" aria-label="Основне меню">
+      <a href="../../../" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l10-8 10 8M5 10v11h5v-7h4v7h5V10"/></svg>Головна</a>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Публікації<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../../../#science">Наука</a><a href="../../../#animals">Тварини</a></div></section>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Розваги<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../../../quizzes/">Квізи</a><a href="../../">Тести</a></div></section>
+    </nav>
+  </div>
+  <main class="quiz-page">
+    <h2>Як ти будуєш стосунки з людьми?</h2>
+    <p class="quiz-intro">Обирай відповідь, яка найчастіше схожа на твою поведінку у взаємодії з людьми.</p>
+    <div id="quiz"></div>
+  </main>
+  <script type="application/json" id="quiz-config">
+  {
+    "id": "relationship-style",
+    "expectedCount": 15,
+    "answerCount": 3,
+    "note": "Цей тест створений для саморефлексії та не є психологічним діагнозом чи професійною консультацією.",
+    "results": {
+      "0": {
+        "title": "Твоя сильна сторона — уважність",
+        "text": "Ти часто помічаєш, що важливо співрозмовнику, і даєш йому можливість висловитися. Така уважність підтримує довіру. Не забувай також говорити про власні бажання й очікування."
+      },
+      "1": {
+        "title": "Ти створюєш контакт через відкритість",
+        "text": "Тобі часто легко почати розмову, поділитися ідеєю та запросити інших до спільних планів. Це допомагає швидко знаходити точки дотику. Переконуйся, що темп спілкування зручний усім."
+      },
+      "2": {
+        "title": "Ти відкриваєшся у власному темпі",
+        "text": "Ти часто спершу спостерігаєш за людиною й ситуацією, а потім поступово стаєш відвертішим. Це допомагає зберігати комфортні межі. Дозволяй собі робити крок назустріч, коли відчуваєш довіру."
+      },
+      "tie": {
+        "title": "Ти поєднуєш кілька підходів",
+        "text": "У твоїх відповідях немає одного переважного варіанта. Схоже, ти добираєш спосіб дій до обставин і можеш використовувати різні сильні сторони залежно від ситуації."
+      }
+    },
+    "questions": [
+      {
+        "text": "На новій зустрічі ти найчастіше…",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Знайомлячись із людиною, ти зазвичай…",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Коли друг розповідає про складність, ти…",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Як ти підтримуєш контакт із близькими?",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Як поводишся, коли в компанії з’являється нова людина?",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Під час спільного планування ти…",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Якщо співрозмовник має іншу думку, ти…",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Що для тебе найважливіше на початку дружби?",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Коли давно не спілкувався з другом, ти…",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Як реагуєш, коли хтось просить про допомогу?",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Як тобі зручніше обговорювати непорозуміння?",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Коли людина ділиться успіхом, ти…",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "У великій компанії ти зазвичай…",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Що допомагає тобі довіряти новим знайомим?",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      },
+      {
+        "text": "Після знайомства ти найчастіше…",
+        "answers": [
+          "Уважно слухаю та намагаюся зрозуміти людину",
+          "Відверто висловлююся й пропоную спільні ідеї",
+          "Спершу придивляюся та відкриваюся поступово"
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="../../../shared-comments.js?v=20261129-comments-v1"></script>
+  <script src="../quiz.js?v=shared-comments-20261129"></script>
+  <script>
+    const menuButton = document.querySelector('.menu-button'), drawer = document.querySelector('.drawer-layer')
+    const toggleMenu = (open) => { drawer.classList.toggle('is-open', open); menuButton.setAttribute('aria-expanded', String(open)) }
+    menuButton.addEventListener('click', () => toggleMenu(!drawer.classList.contains('is-open')))
+    drawer.querySelector('.drawer-backdrop').addEventListener('click', () => toggleMenu(false))
+    drawer.querySelectorAll('.menu-section-title').forEach((button) => button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true'
+      button.setAttribute('aria-expanded', String(open)); button.nextElementSibling.hidden = !open
+      button.querySelector('.chevron').classList.toggle('is-open', open)
+    }))
+  </script>
+</body>
+</html>

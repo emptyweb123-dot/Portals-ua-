@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="uk-UA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111216" />
+  <title>Як ти долаєш напружені моменти? — МурЧо</title>
+  <meta name="description" content="Подивись, які звички допомагають тобі впоратися з напруженням і повернути відчуття опори." />
+  <link rel="stylesheet" href="../../../shared-header.css" />
+  <link rel="stylesheet" href="../../../shared-comments.css?v=20261129-comments-v1" />
+  <link rel="stylesheet" href="../quiz.css?v=engagement-20261128" />
+  <link rel="manifest" href="../../../manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="../../../icons/murchо-192.png" />
+  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; color: #f1eff4; background: #111216; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; }
+    main { max-width: 42rem; margin: 0 auto; padding: calc(var(--app-header-height) + .75rem) .75rem 1rem; }
+    h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+    .drawer-layer { display: none; } .drawer-layer.is-open { display: block; }
+  </style>
+</head>
+<body>
+  <header class="top-navigation">
+    <button class="menu-button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side-menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="../../../"><span class="blue">Мур</span><span class="yellow">Чо</span></a>
+    <nav class="top-actions" aria-label="Навігація">
+      <button aria-label="Пошук"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg></button>
+      <button aria-label="Створити допис"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></button>
+      <button aria-label="Сповіщення"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+      <button class="top-profile" aria-label="Профіль"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 22v-2a8 8 0 0 1 16 0v2"/></svg></button>
+    </nav>
+  </header>
+  <div class="drawer-layer" id="side-menu">
+    <button class="drawer-backdrop" aria-label="Закрити меню"></button>
+    <nav class="side-menu" aria-label="Основне меню">
+      <a href="../../../" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l10-8 10 8M5 10v11h5v-7h4v7h5V10"/></svg>Головна</a>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Публікації<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../../../#science">Наука</a><a href="../../../#animals">Тварини</a></div></section>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Розваги<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../../../quizzes/">Квізи</a><a href="../../">Тести</a></div></section>
+    </nav>
+  </div>
+  <main class="quiz-page">
+    <h2>Як ти долаєш напружені моменти?</h2>
+    <p class="quiz-intro">Тест для саморефлексії про повсякденні способи впоратися зі стресом. Він не є діагнозом.</p>
+    <div id="quiz"></div>
+  </main>
+  <script type="application/json" id="quiz-config">
+  {
+    "id": "stress-response",
+    "expectedCount": 15,
+    "answerCount": 3,
+    "note": "Цей тест створений для саморефлексії та не є психологічним діагнозом чи професійною консультацією.",
+    "results": {
+      "0": {
+        "title": "Тобі допомагають порядок і план",
+        "text": "Коли ситуація напружує, ти часто шукаєш зрозумілу послідовність дій. Розподіл справ на кроки може повернути відчуття контролю. Якщо обставини не піддаються плануванню, спробуй визначити лише те, на що можеш вплинути зараз."
+      },
+      "1": {
+        "title": "Тобі важлива підтримка людей",
+        "text": "Розмова з людиною, якій довіряєш, часто допомагає тобі впорядкувати думки й відчути підтримку. Просити про допомогу — нормальна навичка. За потреби також окреслюй, яка саме підтримка була б корисною."
+      },
+      "2": {
+        "title": "Тобі допомагає переключення на дію",
+        "text": "Конкретний крок, рух або короткий відпочинок часто дають змогу тобі знизити напруження. Це може допомогти повернутися до справ із новими силами. Дозволь собі паузу, якщо одразу діяти не виходить."
+      },
+      "tie": {
+        "title": "Ти поєднуєш кілька підходів",
+        "text": "У твоїх відповідях немає одного переважного варіанта. Схоже, ти добираєш спосіб дій до обставин і можеш використовувати різні сильні сторони залежно від ситуації."
+      }
+    },
+    "questions": [
+      {
+        "text": "Коли справ стає забагато, ти спершу…",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Як реагуєш на раптову складність у планах?",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Що допомагає тобі заспокоїтися перед важливою розмовою?",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Як дієш, коли дедлайн наближається?",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Коли хвилюєшся через невідомість, ти…",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Як відновлюєшся після напруженого дня?",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Що робиш, якщо непорозуміння не дає спокою?",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Як повертаєш увагу до роботи після перерви?",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Коли виникає проблема, яку не можеш вирішити відразу, ти…",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Що допомагає тобі пережити невдалий день?",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Як поводишся, коли потрібно виконати кілька термінових справ?",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Що робиш, якщо відчуваєш втому під час важливого завдання?",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Коли помічаєш, що напружився, ти…",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Як готуєшся до події, яка трохи хвилює?",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      },
+      {
+        "text": "Що найчастіше допомагає повернутися до звичного ритму?",
+        "answers": [
+          "Розкладаю ситуацію на кроки й складаю план",
+          "Говорю з близькими та прошу підтримки",
+          "Перемикаюся на конкретну дію або відпочинок"
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="../../../shared-comments.js?v=20261129-comments-v1"></script>
+  <script src="../quiz.js?v=shared-comments-20261129"></script>
+  <script>
+    const menuButton = document.querySelector('.menu-button'), drawer = document.querySelector('.drawer-layer')
+    const toggleMenu = (open) => { drawer.classList.toggle('is-open', open); menuButton.setAttribute('aria-expanded', String(open)) }
+    menuButton.addEventListener('click', () => toggleMenu(!drawer.classList.contains('is-open')))
+    drawer.querySelector('.drawer-backdrop').addEventListener('click', () => toggleMenu(false))
+    drawer.querySelectorAll('.menu-section-title').forEach((button) => button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true'
+      button.setAttribute('aria-expanded', String(open)); button.nextElementSibling.hidden = !open
+      button.querySelector('.chevron').classList.toggle('is-open', open)
+    }))
+  </script>
+</body>
+</html>
