@@ -26,6 +26,9 @@
     drawer.classList.toggle('is-open', open)
     document.querySelector('.menu-button')?.setAttribute('aria-expanded', String(open))
   }
+  document.querySelector('.menu-button')?.addEventListener('click', () => {
+    toggleMenu(document.querySelector('.menu-button')?.getAttribute('aria-expanded') !== 'true')
+  })
   drawer.querySelector('.drawer-backdrop')?.addEventListener('click', () => toggleMenu(false))
   drawer.querySelectorAll('.menu-section-title').forEach((button) => {
     button.addEventListener('click', () => {
