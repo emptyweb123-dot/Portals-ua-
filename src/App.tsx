@@ -150,7 +150,7 @@ export default function App() {
           <button className="drawer-backdrop" aria-label="Закрити меню" onClick={() => setMenuOpen(false)} />
           <nav className="side-menu" aria-label="Основне меню">
             <a href="./" aria-current="page"><Icon name="home" />Головна</a>
-            <a href="./daily/">На кожен день</a>
+            <a href="./daily/"><svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7" /></svg>На кожен день</a>
             <section className="menu-section">
               <button className="menu-section-title" aria-expanded={publicationsOpen} onClick={() => setPublicationsOpen(!publicationsOpen)}>
                 Публікації<span className={publicationsOpen ? 'chevron is-open' : 'chevron'} />
