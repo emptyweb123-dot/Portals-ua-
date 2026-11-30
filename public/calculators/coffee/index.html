@@ -61,8 +61,6 @@
     <div class="comments-wrap" id="comments"></div>
   </main>
   <script>
-    const menuButton=document.querySelector('.menu-button'),drawer=document.querySelector('.drawer-layer');
-    menuButton.addEventListener('click',()=>{const open=!drawer.classList.contains('is-open');drawer.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open))});
     const cups=document.querySelector('#cups'),price=document.querySelector('#price'),cupsValue=document.querySelector('#cups-value');
     const money=new Intl.NumberFormat('uk-UA',{maximumFractionDigits:0});
     const periodInputs=[...document.querySelectorAll('input[name="period"]')];
