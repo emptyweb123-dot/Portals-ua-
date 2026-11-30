@@ -18,7 +18,7 @@ async function visit(directory) {
     if (html.includes('shared-menu.js')) continue
     let relativeScript = path.relative(path.dirname(filePath), sharedScript).split(path.sep).join('/')
     if (!relativeScript.startsWith('.')) relativeScript = `./${relativeScript}`
-    html = html.replace('</body>', `  <script src="${relativeScript}"></script>\n</body>`)
+    html = html.replace('</body>', `  <script src="${relativeScript}?v=20261130-menu-v1"></script>\n</body>`)
     await writeFile(filePath, html)
   }
 }
