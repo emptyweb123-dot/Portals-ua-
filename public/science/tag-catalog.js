@@ -150,6 +150,61 @@
       "publishedAt": "2026-11-26",
       "tags": ["tech-technology", "tech-manufacturing", "tech-design", "tech-hardware"],
       "technology": true
+    },
+    {
+      "id": "fridge-odors",
+      "title": "Як прибрати неприємний запах із холодильника",
+      "description": "Звідки беруться стійкі запахи в холодильнику та як безпечно очистити його й запобігти їх появі.",
+      "image": "../../../images/daily-fridge.svg",
+      "imageAlt": "Відчинений холодильник із продуктами та свіжими листочками повітря",
+      "href": "../../fridge-odors/",
+      "publishedAt": "2026-11-30",
+      "tags": ["daily-home", "daily-cleaning", "daily-kitchen"],
+      "daily": true
+    },
+    {
+      "id": "bread-freshness",
+      "title": "Чому хліб черствіє і як довше зберегти його свіжим",
+      "description": "Пояснюємо, чому хліб твердіє навіть у пакеті та який спосіб зберігання допоможе уникнути зайвих відходів.",
+      "image": "../../../images/daily-bread.svg",
+      "imageAlt": "Буханець хліба, скибки та контейнер для зберігання",
+      "href": "../../bread-freshness/",
+      "publishedAt": "2026-11-29",
+      "tags": ["daily-home", "daily-kitchen", "daily-food"],
+      "daily": true
+    },
+    {
+      "id": "vegetable-storage",
+      "title": "Як зберігати овочі, щоб вони довше залишалися свіжими",
+      "description": "Кілька простих правил для зберігання овочів: волога, пакування та продукти, яким краще лежати окремо.",
+      "image": "../../../images/daily-vegetables.svg",
+      "imageAlt": "Овочі в ящику холодильника та кошику для зберігання",
+      "href": "../../vegetable-storage/",
+      "publishedAt": "2026-11-28",
+      "tags": ["daily-home", "daily-food", "daily-kitchen"],
+      "daily": true
+    },
+    {
+      "id": "coffee-stains",
+      "title": "Як вивести свіжу пляму від кави з одягу",
+      "description": "Що зробити одразу після кавової плями, щоб не втерти її глибше й не закріпити теплом.",
+      "image": "../../../images/daily-coffee.svg",
+      "imageAlt": "Чашка кави та світла тканина зі свіжою краплею",
+      "href": "../../coffee-stains/",
+      "publishedAt": "2026-11-27",
+      "tags": ["daily-home", "daily-cleaning", "daily-clothes"],
+      "daily": true
+    },
+    {
+      "id": "window-condensation",
+      "title": "Чому запотівають вікна і як зменшити конденсат",
+      "description": "Розбираємося, звідки на вікнах беруться краплі води та як провітрювання допомагає контролювати вологість.",
+      "image": "../../../images/daily-windows.svg",
+      "imageAlt": "Вікно з краплями конденсату та стрілками циркуляції повітря",
+      "href": "../../window-condensation/",
+      "publishedAt": "2026-11-26",
+      "tags": ["daily-home", "daily-climate", "daily-cleaning"],
+      "daily": true
     }
 
   ]
@@ -212,7 +267,7 @@
 
     const card = document.createElement('article')
     card.className = 'tag-publication'
-    card.innerHTML = `<a class="tag-publication-main" href="${publication.technology ? `../../technology/${publication.id}/` : publication.href}"><span><strong>${publication.title}</strong><span>${publication.description}</span></span><img src="${publication.image}" alt="${publication.imageAlt}"></a><div class="tag-publication-actions" aria-label="Дії з публікацією"><button type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg>${stats.likes}</button><a href="${publication.href}#comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg>${stats.comments}</a><button type="button" aria-label="Поділитися" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>${stats.shares}</button></div>`
+    card.innerHTML = `<a class="tag-publication-main" href="${publication.href}"><span><strong>${publication.title}</strong><span>${publication.description}</span></span><img src="${publication.image}" alt="${publication.imageAlt}"></a><div class="tag-publication-actions" aria-label="Дії з публікацією"><button type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg>${stats.likes}</button><a href="${publication.href}#comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg>${stats.comments}</a><button type="button" aria-label="Поділитися" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>${stats.shares}</button></div>`
       list.append(card)
     })
   }

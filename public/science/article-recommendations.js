@@ -15,11 +15,19 @@
     { id: 'how-gps-works', title: 'Як GPS визначає ваше місце на карті', description: 'Як сигнали супутників допомагають телефону обчислити місце розташування.', image: 'gps-navigation-tech.svg', alt: 'Телефон отримує сигнали від супутників', tags: ["tech-technology", "tech-navigation", "tech-satellites", "tech-hardware"] },
     { id: 'battery-basics', title: 'Що відбувається всередині акумулятора', description: 'Як хімічні процеси зберігають енергію для телефона та інших пристроїв.', image: 'battery-energy-tech.svg', alt: 'Схема акумулятора', tags: ["tech-technology", "tech-energy", "tech-batteries", "tech-hardware"] },
     { id: '3d-printing', title: 'Як працює 3D-друк і що можна створити пошарово', description: 'Як принтер створює предмети з цифрової моделі.', image: '3d-printing-tech.svg', alt: '3D-принтер створює предмет шарами', tags: ["tech-technology", "tech-manufacturing", "tech-design", "tech-hardware"] },
+
+    { id: "fridge-odors", title: "Як прибрати неприємний запах із холодильника", description: "Звідки беруться стійкі запахи в холодильнику та як безпечно очистити його й запобігти їх появі.", image: "daily-fridge.svg", alt: "Відчинений холодильник із продуктами та свіжими листочками повітря", tags: ["daily-home", "daily-cleaning", "daily-kitchen"], daily: true },
+    { id: "bread-freshness", title: "Чому хліб черствіє і як довше зберегти його свіжим", description: "Пояснюємо, чому хліб твердіє навіть у пакеті та який спосіб зберігання допоможе уникнути зайвих відходів.", image: "daily-bread.svg", alt: "Буханець хліба, скибки та контейнер для зберігання", tags: ["daily-home", "daily-kitchen", "daily-food"], daily: true },
+    { id: "vegetable-storage", title: "Як зберігати овочі, щоб вони довше залишалися свіжими", description: "Кілька простих правил для зберігання овочів: волога, пакування та продукти, яким краще лежати окремо.", image: "daily-vegetables.svg", alt: "Овочі в ящику холодильника та кошику для зберігання", tags: ["daily-home", "daily-food", "daily-kitchen"], daily: true },
+    { id: "coffee-stains", title: "Як вивести свіжу пляму від кави з одягу", description: "Що зробити одразу після кавової плями, щоб не втерти її глибше й не закріпити теплом.", image: "daily-coffee.svg", alt: "Чашка кави та світла тканина зі свіжою краплею", tags: ["daily-home", "daily-cleaning", "daily-clothes"], daily: true },
+    { id: "window-condensation", title: "Чому запотівають вікна і як зменшити конденсат", description: "Розбираємося, звідки на вікнах беруться краплі води та як провітрювання допомагає контролювати вологість.", image: "daily-windows.svg", alt: "Вікно з краплями конденсату та стрілками циркуляції повітря", tags: ["daily-home", "daily-climate", "daily-cleaning"], daily: true },
   ]
 
   const technologyIds = new Set(['how-ai-learns', 'https-safety', 'how-gps-works', 'battery-basics', '3d-printing'])
+  const dailyIds = new Set(["fridge-odors", "bread-freshness", "vegetable-storage", "coffee-stains", "window-condensation"])
+  const categoryOf = (id) => technologyIds.has(id) ? 'technology' : dailyIds.has(id) ? 'daily' : 'science'
   const currentId = main.dataset.articleId
-  const currentIsTechnology = technologyIds.has(currentId)
+  const currentCategory = categoryOf(currentId)
   const current = articles.find((article) => article.id === currentId)
   if (!current) return
   const recommendations = articles
@@ -36,10 +44,10 @@
   for (const article of recommendations) {
     const link = document.createElement('a')
     link.className = 'article-recommendation'
-    const recommendationIsTechnology = technologyIds.has(article.id)
-    link.href = currentIsTechnology
-      ? recommendationIsTechnology ? `../${article.id}/` : `../../science/${article.id}/`
-      : recommendationIsTechnology ? `../../technology/${article.id}/` : `../${article.id}/`
+    const recommendationCategory = categoryOf(article.id)
+    link.href = currentCategory === recommendationCategory
+      ? `../${article.id}/`
+      : `../../${recommendationCategory}/${article.id}/`
     const copy = document.createElement('span')
     copy.className = 'article-recommendation-copy'
     const title = document.createElement('strong')
