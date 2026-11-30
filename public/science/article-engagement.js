@@ -4,7 +4,7 @@
   if (!main || !actions) return
 
   const storageKey = `murcho-article-engagement:${main.dataset.articleId}`
-  let engagement = { likes: 0, shares: 0, comments: 0, liked: false }
+  let engagement = { likes: 0, shares: 0, comments: 0, views: 0, liked: false }
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '{}')
     engagement = {
@@ -12,6 +12,7 @@
       likes: Number.isSafeInteger(saved.likes) && saved.likes > 0 ? saved.likes : 0,
       shares: Number.isSafeInteger(saved.shares) && saved.shares > 0 ? saved.shares : 0,
       comments: Number.isSafeInteger(saved.comments) && saved.comments > 0 ? saved.comments : 0,
+      views: Number.isSafeInteger(saved.views) && saved.views > 0 ? saved.views : 0,
       liked: saved.liked === true,
     }
   } catch { /* Публікація лишається доступною без локального сховища. */ }
@@ -22,9 +23,12 @@
   const update = () => {
     actions.querySelector('[data-count="likes"]').textContent = String(engagement.likes)
     actions.querySelector('[data-count="shares"]').textContent = String(engagement.shares)
+    actions.querySelector('[data-count="views"]').textContent = String(engagement.views)
     actions.querySelector('[data-action="like"]').setAttribute('aria-pressed', String(engagement.liked))
   }
 
+  engagement.views += 1
+  save()
   update()
   actions.querySelector('[data-action="like"]').addEventListener('click', () => {
     engagement.liked = !engagement.liked
