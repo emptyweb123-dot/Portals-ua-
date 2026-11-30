@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk-UA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор віку кота в людських роках | МурЧо</title>
+  <meta name="description" content="Дізнайтеся, скільки приблизно років вашому коту за людськими мірками. Безкоштовний калькулятор віку котів.">
+  <link rel="canonical" href="https://emptyweb123-dot.github.io/Portals-ua-/calculators/cat-age/">
+  <meta property="og:title" content="Калькулятор віку кота в людських роках">
+  <meta property="og:description" content="Дізнайтеся, скільки приблизно років вашому коту за людськими мірками.">
+  <meta property="og:title" content="Калькулятор віку кота в людських роках">
+  <meta property="og:description" content="Порівняйте вік кота з людським за приблизною ветеринарною формулою.">
+  <meta name="theme-color" content="#111216">
+  <link rel="stylesheet" href="../../shared-header.css">
+  <link rel="stylesheet" href="../../shared-comments.css?v=20261129-comments-v1">
+  <style>
+    :root{color-scheme:dark;font-family:Arial,sans-serif;color:#f1eff4;background:#111216}*{box-sizing:border-box}body{margin:0;min-height:100vh}.page{width:min(100%,33rem);min-height:100vh;margin:auto;padding:calc(var(--app-header-height) + 1rem) .75rem 2.5rem}.page-title{margin:0 0 .8rem;padding:.65rem .75rem;border:1px solid #30323a;border-radius:.55rem;background:#191a20;text-align:center;font-size:1.12rem;line-height:1.3}.calculator{padding:1rem;border:1px solid #30323a;border-radius:.8rem;background:#17181e}.calculator h2{margin:0 0 .4rem;font-size:1.12rem}.intro,.note{color:#aeb4bd;font-size:.92rem;line-height:1.5}.intro{margin:0 0 1rem}.control-label{display:flex;justify-content:space-between;gap:.7rem;margin-bottom:.55rem;font-size:.92rem;font-weight:600}.control-value{color:#a9c9ff;white-space:nowrap}.range{width:100%;height:1.5rem;margin:0;accent-color:#83b5ff}.range-hint{display:flex;justify-content:space-between;color:#858a96;font-size:.75rem}.result{margin-top:1.2rem;padding:1rem;border:1px solid #30323a;border-radius:.65rem;background:#1e2027;text-align:center}.result-label{display:block;color:#b6bac4;font-size:.86rem}.result-value{display:block;margin-top:.3rem;color:#fff;font-size:1.6rem;font-weight:700}.note{margin:.75rem 0 0;font-size:.8rem}.calculator-actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:1rem 0 .8rem;padding:.55rem;border:1px solid #292b32;border-radius:.85rem;background:linear-gradient(145deg,#191a20,#15161b);box-shadow:0 8px 24px #0002}.calculator-actions a,.calculator-actions button{display:flex;min-height:3rem;align-items:center;justify-content:center;gap:.42rem;padding:.45rem .65rem;border:1px solid #343641;border-radius:.7rem;background:#202127;color:#c9cbd3;font:inherit;font-size:.82rem;font-weight:600;text-decoration:none;cursor:pointer}.calculator-actions svg{width:1.2rem;height:1.2rem}.calculator-actions button svg{color:#9fc7ff}.calculator-actions a:active,.calculator-actions button:active{transform:scale(.97)}.share-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.drawer-layer{display:none}.drawer-layer.is-open{display:block}
+  </style>
+</head>
+<body>
+  <header class="top-navigation">
+    <button class="menu-button" aria-label="Відкрити меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="brand" href="../../"><span class="blue">Мур</span><span class="yellow">Чо</span></a>
+    <nav class="top-actions" aria-label="Навігація">
+      <button aria-label="Пошук"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg></button>
+      <button aria-label="Створити допис"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></button>
+      <button aria-label="Сповіщення"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+      <button class="top-profile" aria-label="Профіль"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 22v-2a8 8 0 0 1 16 0v2"/></svg></button>
+    </nav>
+  </header>
+  <div class="drawer-layer"></div>
+  <main class="page">
+    <h1 class="page-title">Калькулятор віку кота</h1>
+    <section class="calculator" aria-labelledby="cat-title">
+      <h2 id="cat-title">Скільки років вашому коту?</h2>
+      <p class="intro">Оберіть вік у роках — калькулятор приблизно порівняє його з людським.</p>
+      <label class="control-label" for="cat-age"><span>Вік кота</span><output class="control-value" id="cat-age-value" for="cat-age">4 роки</output></label>
+      <input class="range" id="cat-age" type="range" min="0.5" max="25" step="0.5" value="4" aria-describedby="cat-age-range">
+      <div class="range-hint" id="cat-age-range"><span>0,5 року</span><span>25 років</span></div>
+      <div class="result" aria-live="polite"><span class="result-label">Приблизний людський вік</span><output class="result-value" id="human-age">32 роки</output></div>
+      <p class="note">Оцінка умовна: коти дорослішають швидше в перші роки, а точний біологічний вік залежить від здоров’я та способу життя.</p>
+    </section>
+    <div class="calculator-actions" role="group" aria-label="Дії з калькулятором">
+      <a href="../">До калькуляторів</a>
+      <button type="button" id="share-calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>Поделиться</span></button>
+      <span class="share-status" id="share-status" aria-live="polite"></span>
+    </div>
+    <div id="comments"></div>
+  </main>
+  <script>
+    const ageInput=document.querySelector('#cat-age');
+    const plural=(n,one,few,many)=>{const n10=n%10,n100=n%100;if(n10===1&&n100!==11)return one;if(n10>=2&&n10<=4&&(n100<12||n100>14))return few;return many};
+    function updateAge(){const age=Number(ageInput.value);let human=age<=1?age*15:age<=2?15+(age-1)*9:24+(age-2)*4;human=Math.round(human);const ageText=Number.isInteger(age)?age+' '+plural(age,'рік','роки','років'):age.toLocaleString('uk-UA',{maximumFractionDigits:1})+' року';document.querySelector('#cat-age-value').textContent=ageText;document.querySelector('#human-age').textContent=human+' '+plural(human,'рік','роки','років')}
+    ageInput.addEventListener('input',updateAge);updateAge();
+    const shareButton=document.querySelector('#share-calculator'),shareStatus=document.querySelector('#share-status');shareButton.addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);shareStatus.textContent='Посилання скопійовано.'}else shareStatus.textContent='Скопіюйте посилання з адресного рядка браузера.'}catch(error){if(error.name!=='AbortError')shareStatus.textContent='Не вдалося поділитися посиланням.'}});
+  </script>
+  <script src="../../shared-comments.js?v=20261129-comments-v1"></script>
+  <script>window.MurchoComments?.render(document.querySelector('#comments'),0)</script>
+</body>
+</html>
