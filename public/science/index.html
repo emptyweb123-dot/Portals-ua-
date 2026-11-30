@@ -31,12 +31,6 @@
   </div>
   <main class="page">
     <h1>Наука</h1>
-    <div class="article-filters" role="group" aria-label="Сортування публікацій">
-      <button class="article-filter" type="button" data-filter="all" aria-pressed="true">Усі</button>
-      <button class="article-filter" type="button" data-filter="popular" aria-pressed="false">Популярні</button>
-      <button class="article-filter" type="button" data-filter="recent" aria-pressed="false">Нові</button>
-      <button class="article-filter" type="button" title="Персональна стрічка за підписками на теги з’явиться після реєстрації" disabled>Для вас</button>
-    </div>
     <section class="article-list" aria-label="Статті з науки">
       <article class="article-row" data-article-id="blue-sky" data-published="2026-11-29" data-likes="0">
         <a class="article-link" href="./blue-sky/">
@@ -53,7 +47,8 @@
   </main>
   <script>
     const menuButton=document.querySelector('.menu-button'),drawer=document.querySelector('.drawer-layer');const toggle=(open)=>{drawer.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open))};menuButton.addEventListener('click',()=>toggle(!drawer.classList.contains('is-open')));drawer.querySelector('.drawer-backdrop').addEventListener('click',()=>toggle(false));drawer.querySelectorAll('.menu-section-title').forEach((button)=>button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.nextElementSibling.hidden=!open;button.querySelector('.chevron').classList.toggle('is-open',open)}));
-    const article=document.querySelector('.article-row'),filters=document.querySelectorAll('.article-filter:not(:disabled)'),list=document.querySelector('.article-list');const storageKey='murcho-article-engagement:blue-sky';let stats={likes:0,shares:0,comments:0};try{stats={...stats,...JSON.parse(localStorage.getItem(storageKey)||'{}')}}catch{};article.dataset.likes=String(stats.likes);article.querySelector('[data-stat="likes"]').textContent=String(stats.likes);article.querySelector('[data-stat="comments"]').textContent=String(stats.comments);article.querySelector('[data-stat="shares"]').textContent=String(stats.shares);const sortArticles=(mode)=>{const items=[...list.querySelectorAll('.article-row')];if(mode==='popular')items.sort((a,b)=>Number(b.dataset.likes)-Number(a.dataset.likes));if(mode==='recent')items.sort((a,b)=>b.dataset.published.localeCompare(a.dataset.published));items.forEach((item)=>list.append(item))};filters.forEach((button)=>button.addEventListener('click',()=>{filters.forEach((item)=>item.setAttribute('aria-pressed',String(item===button)));sortArticles(button.dataset.filter)}));
+    const article=document.querySelector('.article-row');const storageKey='murcho-article-engagement:blue-sky';let stats={likes:0,shares:0,comments:0};try{stats={...stats,...JSON.parse(localStorage.getItem(storageKey)||'{}')}}catch{};article.dataset.likes=String(stats.likes);article.querySelector('[data-stat="likes"]').textContent=String(stats.likes);article.querySelector('[data-stat="comments"]').textContent=String(stats.comments);article.querySelector('[data-stat="shares"]').textContent=String(stats.shares);
+    const articleList=document.querySelector('.article-list');[...articleList.querySelectorAll('.article-row')].sort((a,b)=>b.dataset.published.localeCompare(a.dataset.published)).forEach((item)=>articleList.append(item));
   </script>
 </body>
 </html>

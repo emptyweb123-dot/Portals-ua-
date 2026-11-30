@@ -2,6 +2,10 @@
   const main = document.querySelector('main[data-tag]')
   const list = main?.querySelector('.tag-articles')
   if (!main || !list) return
+  const subscriptionKey = 'murcho-publication-tag-subscriptions'
+  const subscribeButton = main.querySelector('.subscribe-tag')
+  const filterButtons = [...main.querySelectorAll('.tag-filter')]
+  let activeFilter = 'new'
 
   const publications = [{
     id: 'blue-sky',
@@ -10,19 +14,56 @@
     image: '../../../images/blue-sky-science.svg',
     imageAlt: 'Схема сонячного світла, яке розсіюється в атмосфері Землі',
     href: '../../blue-sky/',
+    publishedAt: '2026-11-29',
     tags: ['physics', 'light', 'atmosphere', 'earth', 'natural-phenomena'],
   }]
   const matching = publications.filter((publication) => publication.tags.includes(main.dataset.tag))
 
-  if (!matching.length) {
-    const empty = document.createElement('p')
-    empty.className = 'empty'
-    empty.textContent = 'За цим тегом публікацій поки немає.'
-    list.append(empty)
-    return
+  const readSubscriptions = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(subscriptionKey) || '[]')
+      return Array.isArray(saved) ? saved.filter((tag) => typeof tag === 'string') : []
+    } catch { return [] }
+  }
+  const saveSubscriptions = (tags) => {
+    try { localStorage.setItem(subscriptionKey, JSON.stringify(tags)) } catch { /* Сторінка тегу доступна без локального сховища. */ }
+  }
+  const readLikes = (id) => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(`murcho-article-engagement:${id}`) || '{}')
+      return Number.isSafeInteger(saved.likes) && saved.likes > 0 ? saved.likes : 0
+    } catch { return 0 }
+  }
+  const refreshSubscriptionButton = () => {
+    const subscribed = readSubscriptions().includes(main.dataset.tag)
+    subscribeButton.setAttribute('aria-pressed', String(subscribed))
+    subscribeButton.textContent = subscribed ? 'Відписатися' : 'Підписатися'
   }
 
-  matching.forEach((publication) => {
+  subscribeButton.addEventListener('click', () => {
+    const subscriptions = readSubscriptions()
+    const next = subscriptions.includes(main.dataset.tag)
+      ? subscriptions.filter((tag) => tag !== main.dataset.tag)
+      : [...subscriptions, main.dataset.tag]
+    saveSubscriptions(next)
+    refreshSubscriptionButton()
+  })
+  refreshSubscriptionButton()
+
+  const render = () => {
+    list.replaceChildren()
+    const sorted = [...matching]
+    if (activeFilter === 'popular') sorted.sort((a, b) => readLikes(b.id) - readLikes(a.id))
+    else sorted.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    if (!sorted.length) {
+      const empty = document.createElement('p')
+      empty.className = 'empty'
+      empty.textContent = 'За цим тегом публікацій поки немає.'
+      list.append(empty)
+      return
+    }
+
+    sorted.forEach((publication) => {
     let stats = { likes: 0, shares: 0, comments: 0 }
     try {
       const saved = JSON.parse(localStorage.getItem(`murcho-article-engagement:${publication.id}`) || '{}')
@@ -36,6 +77,14 @@
     const card = document.createElement('article')
     card.className = 'tag-publication'
     card.innerHTML = `<a class="tag-publication-main" href="${publication.href}"><span><strong>${publication.title}</strong><span>${publication.description}</span></span><img src="${publication.image}" alt="${publication.imageAlt}"></a><div class="tag-publication-actions" aria-label="Дії з публікацією"><button type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg>${stats.likes}</button><a href="${publication.href}#comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg>${stats.comments}</a><button type="button" aria-label="Поділитися" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>${stats.shares}</button></div>`
-    list.append(card)
-  })
+      list.append(card)
+    })
+  }
+
+  filterButtons.forEach((button) => button.addEventListener('click', () => {
+    activeFilter = button.dataset.filter || 'new'
+    filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
+    render()
+  }))
+  render()
 })()
