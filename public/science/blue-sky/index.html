@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../shared-header.css">
   <link rel="stylesheet" href="../../shared-comments.css?v=20261129-comments-v1">
   <style>
-    :root{color-scheme:dark;font-family:Arial,sans-serif;color:#f1eff4;background:#111216}*{box-sizing:border-box}body{margin:0;min-height:100vh}.page{width:min(100%,33rem);margin:auto;padding:calc(var(--app-header-height) + .8rem) .75rem 2.5rem}.back{display:inline-block;margin:.25rem 0 .7rem;color:#80b7ff;text-decoration:none}.page h1{margin:0 0 .5rem;font-size:1.55rem;line-height:1.25}.description{margin:0 0 .65rem;color:#b8bac4;font-size:1rem;line-height:1.55}.meta{color:#9699a5;font-size:.86rem}.hero{display:block;width:100%;margin:1rem 0 1.1rem;border:1px solid #292b32;border-radius:.8rem;background:#111b38}.body-copy{color:#dedee4;font-size:1rem;line-height:1.72}.body-copy p{margin:0 0 1rem}.body-copy h2{margin:1.35rem 0 .45rem;font-size:1.18rem;line-height:1.35}.drawer-layer{display:none}.drawer-layer.is-open{display:block}
+    :root{color-scheme:dark;font-family:Arial,sans-serif;color:#f1eff4;background:#111216}*{box-sizing:border-box}body{margin:0;min-height:100vh}.page{width:min(100%,33rem);margin:auto;padding:calc(var(--app-header-height) + .8rem) .75rem 2.5rem}.back{display:inline-block;margin:.25rem 0 .7rem;color:#80b7ff;text-decoration:none}.page h1{margin:0 0 .5rem;font-size:1.55rem;line-height:1.25}.description{margin:0 0 .65rem;color:#b8bac4;font-size:1rem;line-height:1.55}.meta{color:#9699a5;font-size:.86rem}.hero{display:block;width:100%;margin:1rem 0 1.1rem;border:1px solid #292b32;border-radius:.8rem;background:#111b38}.body-copy{color:#dedee4;font-size:1rem;line-height:1.72}.body-copy p{margin:0 0 1rem}.body-copy h2{margin:1.35rem 0 .45rem;font-size:1.18rem;line-height:1.35}.article-social-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.75rem 0 .5rem;padding:.4rem .15rem}.article-social-action{display:inline-flex;min-width:0;min-height:2.75rem;align-items:center;justify-content:center;gap:.35rem;padding:.35rem .2rem;border:0;background:transparent;color:#bfc3cc;font:inherit;font-size:.88rem}.article-social-action svg{width:1.2rem;height:1.2rem;flex:none}.article-social-action[aria-pressed="true"]{color:#ff8da1}.article-tags{margin:0 0 1.1rem}.article-tags h2{margin:0 0 .55rem;color:#aeb4bd;font-size:.8rem;font-weight:600}.article-tag-list{display:flex;flex-wrap:wrap;gap:.5rem}.article-tag{padding:.36rem .7rem;border:1px solid #30323a;border-radius:999px;background:#191a20;color:#c9cbd3;font-size:.8rem;text-decoration:none}.article-tag:active{border-color:#566071;color:#fff}.drawer-layer{display:none}.drawer-layer.is-open{display:block}
   </style>
 </head>
 <body>
@@ -47,6 +47,20 @@
         <p>Коли Сонце низько над горизонтом, його світлу доводиться проходити крізь більший шар атмосфери. Значна частина блакитного світла розсіюється вбік, а до нас доходить більше червоних і помаранчевих відтінків — тому захід часто забарвлює небо в теплі кольори.</p>
         <p>Отже, блакитне небо — це результат взаємодії сонячного світла з повітрям, а не власний колір атмосфери.</p>
       </div>
+      <div class="article-social-actions" aria-label="Дії з публікацією">
+        <button class="article-social-action" type="button" data-action="like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span>Сподобалося</span><span data-count="likes">0</span></button>
+        <button class="article-social-action" type="button" data-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>Поділитися</span><span data-count="shares">0</span></button>
+      </div>
+      <section class="article-tags" aria-labelledby="article-tags-title">
+        <h2 id="article-tags-title">Теги публікації</h2>
+        <div class="article-tag-list">
+          <a class="article-tag" href="../tags/physics/">Фізика</a>
+          <a class="article-tag" href="../tags/light/">Світло</a>
+          <a class="article-tag" href="../tags/atmosphere/">Атмосфера</a>
+          <a class="article-tag" href="../tags/earth/">Земля</a>
+          <a class="article-tag" href="../tags/natural-phenomena/">Природні явища</a>
+        </div>
+      </section>
     </article>
     <div id="comments"></div>
   </main>
@@ -54,6 +68,7 @@
     const menuButton=document.querySelector('.menu-button'),drawer=document.querySelector('.drawer-layer');const toggle=(open)=>{drawer.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open))};menuButton.addEventListener('click',()=>toggle(!drawer.classList.contains('is-open')));drawer.querySelector('.drawer-backdrop').addEventListener('click',()=>toggle(false));drawer.querySelectorAll('.menu-section-title').forEach((button)=>button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.nextElementSibling.hidden=!open;button.querySelector('.chevron').classList.toggle('is-open',open)}));
   </script>
   <script src="../../shared-comments.js?v=20261129-comments-v1"></script>
+  <script src="../article-engagement.js?v=20261130"></script>
   <script>
     let commentCount=0;try{const engagement=JSON.parse(localStorage.getItem('murcho-article-engagement:blue-sky')||'{}');if(Number.isSafeInteger(engagement.comments)&&engagement.comments>0)commentCount=engagement.comments}catch{}
     window.MurchoComments?.render(document.querySelector('#comments'),commentCount)
