@@ -39,10 +39,15 @@ main.duo-page h2 { margin: 0 0 .55rem; padding: .65rem .75rem; border: 1px solid
 .duo-table th { color: #bfc3cc; text-align: left; }
 .duo-table th:first-child, .duo-table td:first-child { width: 38%; }
 .duo-back-link { margin-top: 1rem; }
-.duo-social-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: .75rem .25rem; }
-.duo-social-action { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: .4rem; padding: .35rem .2rem; border: 0; background: transparent; color: #bfc3cc; font: inherit; font-size: .9rem; }
+.duo-social-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: .85rem 0 .8rem; padding: .55rem; border: 1px solid #292b32; border-radius: .85rem; background: linear-gradient(145deg,#191a20,#15161b); box-shadow: 0 8px 24px #0002; }
+.duo-social-action { display: inline-flex; min-width: 0; min-height: 3rem; align-items: center; justify-content: center; gap: .42rem; padding: .45rem .35rem; border: 1px solid #343641; border-radius: .7rem; background: #202127; color: #c9cbd3; font: inherit; font-size: .85rem; font-weight: 600; transition: background .18s,border-color .18s,transform .18s,box-shadow .18s; }
 .duo-social-action svg { width: 1.2rem; height: 1.2rem; flex: none; }
-.duo-social-action[aria-pressed="true"] { color: #ff8da1; }
+.duo-social-action[data-action="like"] svg { color: #ff8da1; }
+.duo-social-action[data-action="share"] svg { color: #9fc7ff; }
+.duo-social-action[aria-pressed="true"] { border-color: #754653; background: #35232b; color: #ff9aaf; box-shadow: 0 0 16px #ff64851c; }
+.duo-social-action.is-activated { animation: action-pop .32s ease-out; }
+.duo-social-action:active { transform: scale(.97); background: #292b34; }
+@keyframes action-pop { 50% { transform: scale(1.06); } }
 .duo-error { color: #ffb4b4; }
 .duo-test-list { display: grid; gap: 0; }
 .duo-test-card { display: flex; min-height: 7rem; flex-direction: column; padding: .6rem .5rem .5rem; border-bottom: 1px solid #292b32; background: transparent; }

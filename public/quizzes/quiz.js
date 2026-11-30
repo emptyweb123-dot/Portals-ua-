@@ -69,19 +69,21 @@
   function renderSocialActions() {
     const actions = document.querySelector('#quiz-social-actions')
     if (!actions) return
-    actions.innerHTML = `<button class="quiz-social-action" type="button" data-action="like" aria-pressed="${engagement.liked}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span>Сподобалося</span><span data-count="likes">${engagement.likes}</span></button><button class="quiz-social-action" type="button" data-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>Поділитися</span><span data-count="shares">${engagement.shares}</span></button>`
+    actions.innerHTML = `<button class="quiz-social-action" type="button" data-action="like" aria-pressed="${engagement.liked}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span>Нравится</span></button><button class="quiz-social-action" type="button" data-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>Поделиться</span></button>`
     actions.querySelector('[data-action="like"]').addEventListener('click', (event) => {
       const button = event.currentTarget
       engagement.liked = !engagement.liked
       engagement.likes = Math.max(0, engagement.likes + (engagement.liked ? 1 : -1))
+      button.classList.add('is-activated')
       button.setAttribute('aria-pressed', String(engagement.liked))
-      button.querySelector('[data-count="likes"]').textContent = String(engagement.likes)
+      button.addEventListener('animationend', () => button.classList.remove('is-activated'), { once: true })
       saveEngagement(engagement)
     })
     actions.querySelector('[data-action="share"]').addEventListener('click', async (event) => {
       const button = event.currentTarget
       engagement.shares += 1
-      button.querySelector('[data-count="shares"]').textContent = String(engagement.shares)
+      button.classList.add('is-activated')
+      button.addEventListener('animationend', () => button.classList.remove('is-activated'), { once: true })
       saveEngagement(engagement)
       const shareUrl = new URL(location.href)
       shareUrl.search = ''

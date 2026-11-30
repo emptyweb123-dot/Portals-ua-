@@ -21,10 +21,13 @@
     try { localStorage.setItem(storageKey, JSON.stringify(engagement)) } catch { /* Кнопки лишаються доступними без сховища. */ }
   }
   const update = () => {
-    actions.querySelector('[data-count="likes"]').textContent = String(engagement.likes)
-    actions.querySelector('[data-count="shares"]').textContent = String(engagement.shares)
     actions.querySelector('[data-count="views"]').textContent = String(engagement.views)
     actions.querySelector('[data-action="like"]').setAttribute('aria-pressed', String(engagement.liked))
+  }
+  const animate = (button) => {
+    button.classList.remove('is-activated')
+    requestAnimationFrame(() => button.classList.add('is-activated'))
+    button.addEventListener('animationend', () => button.classList.remove('is-activated'), { once: true })
   }
 
   engagement.views += 1
@@ -33,11 +36,13 @@
   actions.querySelector('[data-action="like"]').addEventListener('click', () => {
     engagement.liked = !engagement.liked
     engagement.likes = Math.max(0, engagement.likes + (engagement.liked ? 1 : -1))
+    animate(event.currentTarget)
     save()
     update()
   })
   actions.querySelector('[data-action="share"]').addEventListener('click', async () => {
     engagement.shares += 1
+    animate(event.currentTarget)
     save()
     update()
 

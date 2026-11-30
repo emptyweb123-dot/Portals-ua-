@@ -5,9 +5,14 @@
 .card-action { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem 0; border: 0; background: transparent; color: #aeb4bd; font: inherit; font-size: .82rem; line-height: 1; text-decoration: none; cursor: pointer; }
 .card-action svg { width: 1.15rem; height: 1.15rem; flex: none; }
 .card-action[aria-pressed="true"] { color: #ff8da1; }
-.quiz-social-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; padding: .75rem .15rem; }
-.quiz-social-action { display: inline-flex; min-width: 0; min-height: 2.75rem; align-items: center; justify-content: center; gap: .32rem; padding: .35rem .15rem; border: 0; background: transparent; color: #bfc3cc; font: inherit; font-size: .82rem; text-decoration: none; }
-.quiz-social-action svg { width: 1.15rem; height: 1.15rem; flex: none; }
-.quiz-social-action[aria-pressed="true"] { color: #ff8da1; }
+.quiz-social-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: .85rem 0 .8rem; padding: .55rem; border: 1px solid #292b32; border-radius: .85rem; background: linear-gradient(145deg,#191a20,#15161b); box-shadow: 0 8px 24px #0002; }
+.quiz-social-action { display: inline-flex; min-width: 0; min-height: 3rem; align-items: center; justify-content: center; gap: .42rem; padding: .45rem .35rem; border: 1px solid #343641; border-radius: .7rem; background: #202127; color: #c9cbd3; font: inherit; font-size: .85rem; font-weight: 600; text-decoration: none; transition: background .18s,border-color .18s,transform .18s,box-shadow .18s; }
+.quiz-social-action svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.quiz-social-action[data-action="like"] svg { color: #ff8da1; }
+.quiz-social-action[data-action="share"] svg { color: #9fc7ff; }
+.quiz-social-action[aria-pressed="true"] { border-color: #754653; background: #35232b; color: #ff9aaf; box-shadow: 0 0 16px #ff64851c; }
+.quiz-social-action.is-activated { animation: action-pop .32s ease-out; }
+.quiz-social-action:active { transform: scale(.97); background: #292b34; }
+@keyframes action-pop { 50% { transform: scale(1.06); } }
 .quiz-social-action:focus-visible, .card-action:focus-visible { outline: 2px solid #65a9ff; outline-offset: 3px; }
-@media (max-width: 24rem) { .quiz-social-actions { gap: .35rem; } .quiz-social-action { flex-wrap: wrap; gap: .2rem; font-size: .72rem; } }
+@media (max-width: 24rem) { .quiz-social-actions { gap: .35rem; padding: .4rem; } .quiz-social-action { gap: .3rem; font-size: .78rem; } }

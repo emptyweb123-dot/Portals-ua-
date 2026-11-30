@@ -17,9 +17,14 @@ main.quiz-page h2 { margin: 0 0 .55rem; padding: .65rem .75rem; border: 1px soli
 .quiz-result p { color: #d1cfda; line-height: 1.55; text-align: center; }
 .quiz-result .result-note { color: #9da3ae; font-size: .9rem; }
 .quiz-back-to-tests { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; margin-top: .35rem; padding: .65rem 1rem; border-radius: .55rem; background: #34314f; color: #fff; font-weight: 600; text-decoration: none; }
-.quiz-social-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: .75rem .25rem; }
-.quiz-social-action { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: .4rem; padding: .35rem .2rem; border: 0; background: transparent; color: #bfc3cc; font: inherit; font-size: .9rem; }
+.quiz-social-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: .85rem 0 .8rem; padding: .55rem; border: 1px solid #292b32; border-radius: .85rem; background: linear-gradient(145deg,#191a20,#15161b); box-shadow: 0 8px 24px #0002; }
+.quiz-social-action { display: inline-flex; min-width: 0; min-height: 3rem; align-items: center; justify-content: center; gap: .42rem; padding: .45rem .35rem; border: 1px solid #343641; border-radius: .7rem; background: #202127; color: #c9cbd3; font: inherit; font-size: .85rem; font-weight: 600; transition: background .18s,border-color .18s,transform .18s,box-shadow .18s; }
 .quiz-social-action svg { width: 1.2rem; height: 1.2rem; flex: none; }
-.quiz-social-action[aria-pressed="true"] { color: #ff8da1; }
+.quiz-social-action[data-action="like"] svg { color: #ff8da1; }
+.quiz-social-action[data-action="share"] svg { color: #9fc7ff; }
+.quiz-social-action[aria-pressed="true"] { border-color: #754653; background: #35232b; color: #ff9aaf; box-shadow: 0 0 16px #ff64851c; }
+.quiz-social-action.is-activated { animation: action-pop .32s ease-out; }
+.quiz-social-action:active { transform: scale(.97); background: #292b34; }
+@keyframes action-pop { 50% { transform: scale(1.06); } }
 .quiz-error { color: #ffb4b4; }
 @media (prefers-reduced-motion: reduce) { .quiz-progress span { transition: none; } }
