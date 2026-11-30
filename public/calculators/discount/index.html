@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk-UA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор знижки — ціна після знижки | МурЧо</title>
+  <meta name="description" content="Швидко порахуйте суму знижки та остаточну ціну товару. Вкажіть початкову вартість і відсоток знижки.">
+  <link rel="canonical" href="https://emptyweb123-dot.github.io/Portals-ua-/calculators/discount/">
+  <meta property="og:title" content="Калькулятор знижки — ціна після знижки">
+  <meta property="og:description" content="Дізнайтеся остаточну ціну та суму економії за кілька секунд.">
+  <meta name="theme-color" content="#111216">
+  <link rel="stylesheet" href="../../shared-header.css">
+  <link rel="stylesheet" href="../../shared-comments.css?v=20261129-comments-v1">
+  <style>
+    :root{color-scheme:dark;font-family:Arial,sans-serif;color:#f1eff4;background:#111216}*{box-sizing:border-box}body{margin:0;min-height:100vh}.page{width:min(100%,33rem);min-height:100vh;margin:auto;padding:calc(var(--app-header-height) + 1rem) .75rem 2.5rem}.page-title{margin:0 0 .8rem;padding:.65rem .75rem;border:1px solid #30323a;border-radius:.55rem;background:#191a20;text-align:center;font-size:1.12rem;line-height:1.3}.calculator{padding:1rem;border:1px solid #30323a;border-radius:.8rem;background:#17181e}.calculator h2{margin:0 0 .4rem;font-size:1.12rem}.intro,.note{color:#aeb4bd;font-size:.92rem;line-height:1.5}.intro{margin:0 0 1rem}.control-group{margin:0 0 1.15rem}.control-label{display:flex;justify-content:space-between;gap:.7rem;margin-bottom:.55rem;font-size:.92rem;font-weight:600}.control-value{color:#a9c9ff;white-space:nowrap}.range{width:100%;height:1.5rem;margin:0;accent-color:#83b5ff}.range-hint{display:flex;justify-content:space-between;color:#858a96;font-size:.75rem}.results{display:grid;gap:.55rem;margin-top:1rem}.result{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.9rem;border:1px solid #30323a;border-radius:.65rem;background:#1e2027}.result-label{color:#b6bac4;font-size:.9rem}.result-value{color:#fff;font-size:1.12rem;font-weight:700;white-space:nowrap}.result-final{border-color:#485a78;background:#202630}.result-final .result-value{color:#b9d7ff;font-size:1.3rem}.calculator-actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:1rem 0 .8rem;padding:.55rem;border:1px solid #292b32;border-radius:.85rem;background:linear-gradient(145deg,#191a20,#15161b);box-shadow:0 8px 24px #0002}.calculator-actions a,.calculator-actions button{display:flex;min-height:3rem;align-items:center;justify-content:center;gap:.42rem;padding:.45rem .65rem;border:1px solid #343641;border-radius:.7rem;background:#202127;color:#c9cbd3;font:inherit;font-size:.82rem;font-weight:600;text-decoration:none;cursor:pointer}.calculator-actions svg{width:1.2rem;height:1.2rem}.calculator-actions button svg{color:#9fc7ff}.calculator-actions a:active,.calculator-actions button:active{transform:scale(.97)}.share-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.drawer-layer{display:none}.drawer-layer.is-open{display:block}
+  </style>
+</head>
+<body>
+  <header class="top-navigation">
+    <button class="menu-button" aria-label="Відкрити меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="brand" href="../../"><span class="blue">Мур</span><span class="yellow">Чо</span></a>
+    <nav class="top-actions" aria-label="Навігація">
+      <button aria-label="Пошук"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg></button>
+      <button aria-label="Створити допис"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></button>
+      <button aria-label="Сповіщення"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+      <button class="top-profile" aria-label="Профіль"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 22v-2a8 8 0 0 1 16 0v2"/></svg></button>
+    </nav>
+  </header>
+  <div class="drawer-layer"></div>
+  <main class="page">
+    <h1 class="page-title">Калькулятор знижки</h1>
+    <section class="calculator" aria-labelledby="discount-title">
+      <h2 id="discount-title">Скільки коштуватиме товар?</h2>
+      <p class="intro">Вкажіть початкову ціну та розмір знижки, щоб побачити суму економії.</p>
+      <div class="control-group">
+        <label class="control-label" for="price"><span>Початкова ціна</span><output class="control-value" id="price-value" for="price">1 000 ₴</output></label>
+        <input class="range" id="price" type="range" min="100" max="100000" step="100" value="1000" aria-describedby="price-hint">
+        <div class="range-hint" id="price-hint"><span>100 ₴</span><span>100 000 ₴</span></div>
+      </div>
+      <div class="control-group">
+        <label class="control-label" for="percent"><span>Знижка</span><output class="control-value" id="percent-value" for="percent">20%</output></label>
+        <input class="range" id="percent" type="range" min="1" max="90" step="1" value="20" aria-describedby="percent-hint">
+        <div class="range-hint" id="percent-hint"><span>1%</span><span>90%</span></div>
+      </div>
+      <section class="results" aria-label="Результат розрахунку" aria-live="polite">
+        <div class="result"><span class="result-label">Ваша економія</span><output class="result-value" id="saving">200 ₴</output></div>
+        <div class="result result-final"><span class="result-label">Ціна зі знижкою</span><output class="result-value" id="final-price">800 ₴</output></div>
+      </section>
+    </section>
+    <div class="calculator-actions" role="group" aria-label="Дії з калькулятором">
+      <a href="../">До калькуляторів</a>
+      <button type="button" id="share-calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>Поделиться</span></button>
+      <span class="share-status" id="share-status" aria-live="polite"></span>
+    </div>
+    <div id="comments"></div>
+  </main>
+  <script>
+    const price=document.querySelector('#price'),percent=document.querySelector('#percent'),money=new Intl.NumberFormat('uk-UA',{maximumFractionDigits:0});
+    function updateDiscount(){const amount=Number(price.value),rate=Number(percent.value),saved=Math.round(amount*rate/100);document.querySelector('#price-value').textContent=money.format(amount)+' ₴';document.querySelector('#percent-value').textContent=rate+'%';document.querySelector('#saving').textContent=money.format(saved)+' ₴';document.querySelector('#final-price').textContent=money.format(amount-saved)+' ₴'}
+    price.addEventListener('input',updateDiscount);percent.addEventListener('input',updateDiscount);updateDiscount();
+    const shareButton=document.querySelector('#share-calculator'),shareStatus=document.querySelector('#share-status');shareButton.addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);shareStatus.textContent='Посилання скопійовано.'}else shareStatus.textContent='Скопіюйте посилання з адресного рядка браузера.'}catch(error){if(error.name!=='AbortError')shareStatus.textContent='Не вдалося поділитися посиланням.'}});
+  </script>
+  <script src="../../shared-comments.js?v=20261129-comments-v1"></script>
+  <script>window.MurchoComments?.render(document.querySelector('#comments'),0)</script>
+</body>
+</html>
