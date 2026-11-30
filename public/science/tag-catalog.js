@@ -7,16 +7,96 @@
   const filterButtons = [...main.querySelectorAll('.tag-filter')]
   let activeFilter = 'new'
 
-  const publications = [{
-    id: 'blue-sky',
-    title: 'Чому небо блакитне? Просте пояснення розсіювання світла',
-    description: 'Дізнайтеся, як сонячне світло взаємодіє з атмосферою і чому вдень небо здається блакитним.',
-    image: '../../../images/blue-sky-science.svg',
-    imageAlt: 'Схема сонячного світла, яке розсіюється в атмосфері Землі',
-    href: '../../blue-sky/',
-    publishedAt: '2026-11-29',
-    tags: ['physics', 'light', 'atmosphere', 'earth', 'natural-phenomena'],
-  }]
+  const publications = [
+    {
+      "id": "blue-sky",
+      "title": "Чому небо блакитне? Просте пояснення розсіювання світла",
+      "description": "Дізнайтеся, як сонячне світло взаємодіє з атмосферою і чому вдень небо здається блакитним.",
+      "image": "../../../images/blue-sky-science.svg",
+      "imageAlt": "Схема сонячного світла, яке розсіюється в атмосфері Землі",
+      "href": "../../blue-sky/",
+      "publishedAt": "2026-11-29",
+      "tags": [
+        "physics",
+        "light",
+        "atmosphere",
+        "earth",
+        "natural-phenomena"
+      ]
+    },
+    {
+      "id": "aurora-lights",
+      "title": "Полярне сяйво: як Сонце розфарбовує нічне небо",
+      "description": "Дізнайтеся, звідки беруться зелені й рожеві спалахи полярного сяйва та чому їх частіше бачать біля полюсів.",
+      "image": "../../../images/aurora-science.svg",
+      "imageAlt": "Зелене та фіолетове полярне сяйво над горами",
+      "href": "../../aurora-lights/",
+      "publishedAt": "2026-11-30",
+      "tags": [
+        "atmosphere",
+        "light",
+        "earth",
+        "natural-phenomena"
+      ]
+    },
+    {
+      "id": "ocean-depths",
+      "title": "Що ховається в найглибших океанських западинах?",
+      "description": "Пояснюємо, як дослідники вивчають глибини океану, який тиск панує там і як живуть організми без сонячного світла.",
+      "image": "../../../images/ocean-depths-science.svg",
+      "imageAlt": "Розріз океану з батискафом і шарами глибини",
+      "href": "../../ocean-depths/",
+      "publishedAt": "2026-11-29T12:00:00",
+      "tags": [
+        "ocean",
+        "earth",
+        "natural-phenomena"
+      ]
+    },
+    {
+      "id": "pollination-bees",
+      "title": "Як бджоли допомагають рослинам утворювати плоди",
+      "description": "Просте пояснення запилення: як пилок потрапляє між квітами та чому важливі не лише медоносні бджоли.",
+      "image": "../../../images/pollination-bees-science.svg",
+      "imageAlt": "Бджола відвідує квітку",
+      "href": "../../pollination-bees/",
+      "publishedAt": "2026-11-28",
+      "tags": [
+        "biology",
+        "ecology",
+        "nature"
+      ]
+    },
+    {
+      "id": "sleep-and-brain",
+      "title": "Що мозок робить, поки ми спимо?",
+      "description": "Розбираємося, як змінюється робота мозку вночі, чому сон важливий для пам’яті та що підтримує режим.",
+      "image": "../../../images/sleep-brain-science.svg",
+      "imageAlt": "Мозок, місяць і нічне небо",
+      "href": "../../sleep-and-brain/",
+      "publishedAt": "2026-11-27",
+      "tags": [
+        "brain",
+        "sleep",
+        "biology"
+      ]
+    },
+    {
+      "id": "black-holes",
+      "title": "Чорні діри: що відбувається за горизонтом подій",
+      "description": "Пояснюємо, як утворюються чорні діри, що таке горизонт подій і як астрономи знаходять їх.",
+      "image": "../../../images/black-holes-science.svg",
+      "imageAlt": "Чорна діра з яскравим диском газу",
+      "href": "../../black-holes/",
+      "publishedAt": "2026-11-26",
+      "tags": [
+        "space",
+        "physics",
+        "universe",
+        "gravity"
+      ]
+    }
+  ]
   const matching = publications.filter((publication) => publication.tags.includes(main.dataset.tag))
 
   const readSubscriptions = () => {

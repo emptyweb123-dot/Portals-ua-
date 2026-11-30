@@ -10,12 +10,17 @@ const PUBLICATIONS = [{
   category: 'Наука',
   categoryClass: 'category-science',
   publishedAt: '2026-11-29',
-  readTime: '4 хв читання',
   href: './science/blue-sky/',
   image: './images/blue-sky-science.svg',
   imageAlt: 'Схема сонячного світла в атмосфері, через яку небо здається блакитним',
   tags: ['physics', 'light', 'atmosphere', 'earth', 'natural-phenomena'],
-}]
+},
+  { id: 'aurora-lights', title: 'Полярне сяйво: як Сонце розфарбовує нічне небо', description: 'Дізнайтеся, звідки беруться зелені й рожеві спалахи полярного сяйва та чому їх частіше бачать біля полюсів.', category: 'Наука', categoryClass: 'category-science', publishedAt: '2026-11-30', href: './science/aurora-lights/', image: './images/aurora-science.svg', imageAlt: 'Рендерна ілюстрація зеленого та фіолетового полярного сяйва над горами', tags: ['atmosphere', 'light', 'earth', 'natural-phenomena'] },
+  { id: 'ocean-depths', title: 'Що ховається в найглибших океанських западинах?', description: 'Пояснюємо, як дослідники вивчають глибини океану, який тиск панує там і як живуть організми без сонячного світла.', category: 'Наука', categoryClass: 'category-science', publishedAt: '2026-11-29T12:00:00', href: './science/ocean-depths/', image: './images/ocean-depths-science.svg', imageAlt: 'Схематичний розріз океану з батискафом і шарами глибини', tags: ['ocean', 'earth', 'natural-phenomena'] },
+  { id: 'pollination-bees', title: 'Як бджоли допомагають рослинам утворювати плоди', description: 'Просте пояснення запилення: як пилок потрапляє між квітами та чому в цій роботі важливі не лише медоносні бджоли.', category: 'Наука', categoryClass: 'category-science', publishedAt: '2026-11-28', href: './science/pollination-bees/', image: './images/pollination-bees-science.svg', imageAlt: 'Бджола відвідує квітку, а на її лапках видно пилок', tags: ['biology', 'ecology', 'nature'] },
+  { id: 'sleep-and-brain', title: 'Що мозок робить, поки ми спимо?', description: 'Розбираємося, як змінюється робота мозку вночі, чому сон важливий для пам’яті та що підтримує здоровий режим.', category: 'Наука', categoryClass: 'category-science', publishedAt: '2026-11-27', href: './science/sleep-and-brain/', image: './images/sleep-brain-science.svg', imageAlt: 'Нічна ілюстрація мозку, місяця та спокійних хвиль сну', tags: ['brain', 'sleep', 'biology'] },
+  { id: 'black-holes', title: 'Чорні діри: що відбувається за горизонтом подій', description: 'Пояснюємо, як утворюються чорні діри, що таке горизонт подій і як астрономи знаходять об’єкти, які не випромінюють світло.', category: 'Наука', categoryClass: 'category-science', publishedAt: '2026-11-26', href: './science/black-holes/', image: './images/black-holes-science.svg', imageAlt: 'Ілюстрація чорної діри з яскравим диском гарячого газу та викривленими зоряними променями', tags: ['space', 'physics', 'universe', 'gravity'] },
+]
 
 function readSubscriptions() {
   try {
@@ -160,7 +165,6 @@ export default function App() {
             <a className="back-link" href="./science/">← До категорії «Наука»</a>
             <h1>Чому небо блакитне?</h1>
             <p className="article-description">Просте пояснення того, як сонячне світло взаємодіє з атмосферою Землі та чому вдень ми бачимо над собою блакитний колір.</p>
-            <div className="article-meta">Наука · 4 хв читання</div>
             <img className="article-image" src="./images/blue-sky-science.svg" alt="Сонячне світло проходить крізь атмосферу: короткі блакитні хвилі розсіюються в різні боки" />
             <div className="article-body">
               <p>Сонячне світло здається білим, але насправді складається з хвиль різної довжини — від червоних до фіолетових. Коли світло входить в атмосферу, воно зустрічає молекули газів і дуже дрібні частинки.</p>
