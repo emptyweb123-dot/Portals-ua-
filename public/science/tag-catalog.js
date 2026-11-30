@@ -104,7 +104,7 @@
       "imageAlt": "Схема навчання штучного інтелекту на прикладах і даних",
       "href": "../../how-ai-learns/",
       "publishedAt": "2026-11-30",
-      "tags": ["tech-technology", "tech-ai", "tech-data", "tech-software"],
+      "tags": ["tech-technology", "tech-ai", "tech-data", "tech-software", "tech-hardware"],
       "technology": true
     },
     {
