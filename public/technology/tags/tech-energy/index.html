@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uk-UA">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111216">
+  <title>Публікації за тегом «Енергія» — МурЧо</title>
+  <meta name="description" content="Публікації про енергія і сучасні технології простими словами.">
+  <link rel="stylesheet" href="../../../shared-header.css">
+  <style>
+    :root{color-scheme:dark;font-family:Arial,sans-serif;color:#f1eff4;background:#111216}*{box-sizing:border-box}body{margin:0;min-height:100vh}.page{width:min(100%,33rem);min-height:100vh;margin:auto;padding:calc(var(--app-header-height) + .85rem) .75rem 2rem}.back{display:inline-block;margin:0 0 .75rem;color:#80b7ff;text-decoration:none}.tag-heading{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:0 0 .7rem}.tag-heading h1{margin:0;font-size:1.35rem;line-height:1.25}.subscribe-tag{flex:none;padding:.5rem .8rem;border:1px solid #393b46;border-radius:.5rem;background:#191a20;color:#e4e2ea;font-size:.8rem;font-weight:700}.subscribe-tag[aria-pressed="true"]{border-color:#566071;background:#292b32}.tag-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:0 0 .55rem}.tag-filter{padding:.55rem .25rem;border:1px solid #30323a;border-radius:.4rem;background:#191a20;color:#aeb4bd;font:inherit;font-size:.75rem;font-weight:600}.tag-filter[aria-pressed="true"]{border-color:#566071;background:#292b32;color:#f1eff4}.tag-description{margin:0 0 .5rem;color:#aeb4bd;font-size:.88rem;line-height:1.5}.tag-articles{display:grid}.tag-publication{display:flex;min-height:9rem;flex-direction:column;padding:.9rem .35rem .65rem;border-bottom:1px solid #30323a}.tag-publication-main{display:grid;grid-template-columns:minmax(0,1fr) 5rem;gap:.75rem;color:inherit;text-decoration:none}.tag-publication-main>span{display:grid;align-content:start;gap:.35rem}.tag-publication-main strong{font-size:.98rem;line-height:1.3}.tag-publication-main span span{color:#aeb4bd;font-size:.84rem;line-height:1.45}.tag-publication-main img{width:5rem;height:5rem;object-fit:cover;border-radius:.6rem;background:#111b38}.tag-publication-actions{display:flex;align-items:center;gap:1.4rem;margin-top:auto;padding-top:.8rem}.tag-publication-actions button,.tag-publication-actions a{display:inline-flex;align-items:center;gap:.35rem;padding:.1rem 0;border:0;background:transparent;color:#aeb4bd;font:inherit;font-size:.8rem;text-decoration:none}.tag-publication-actions svg{width:1.1rem;height:1.1rem;flex:none}.tag-publication-actions button:disabled{opacity:1}.tag-article{display:grid;grid-template-columns:minmax(0,1fr) 5rem;gap:.75rem;padding:.9rem .35rem;border-bottom:1px solid #30323a;color:inherit;text-decoration:none}.tag-article h2{margin:0 0 .35rem;font-size:.98rem;line-height:1.3}.tag-article p{margin:0;color:#aeb4bd;font-size:.84rem;line-height:1.45}.tag-article img{width:5rem;height:5rem;object-fit:cover;border-radius:.6rem;background:#111b38}.empty{padding:1rem .35rem;color:#aeb4bd}.drawer-layer{display:none}.drawer-layer.is-open{display:block}
+  </style>
+</head>
+<body>
+  <header class="top-navigation">
+    <button class="menu-button" aria-label="Відкрити меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="brand" href="../../../"><span class="blue">Мур</span><span class="yellow">Чо</span></a>
+    <nav class="top-actions" aria-label="Навігація">
+      <button aria-label="Пошук"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg></button>
+      <button aria-label="Створити допис"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></button>
+      <button aria-label="Сповіщення"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+      <button class="top-profile" aria-label="Профіль"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 22v-2a8 8 0 0 1 16 0v2"/></svg></button>
+    </nav>
+  </header>
+  <div class="drawer-layer"></div>
+  <main class="page" data-tag="tech-energy">
+    <a class="back" href="../../">← До технологій</a>
+    <div class="tag-heading"><h1>Енергія</h1><button class="subscribe-tag" type="button" aria-pressed="false">Підписатися</button></div>
+    <div class="tag-filters" role="group" aria-label="Сортування публікацій">
+      <button class="tag-filter" type="button" data-filter="all" aria-pressed="false">Усі</button>
+      <button class="tag-filter" type="button" data-filter="new" aria-pressed="true">Нові</button>
+      <button class="tag-filter" type="button" data-filter="popular" aria-pressed="false">Популярні</button>
+    </div>
+    <section class="tag-articles" aria-label="Публікації за тегом"></section>
+  </main>
+  <script>
+    const menuButton=document.querySelector('.menu-button'),drawer=document.querySelector('.drawer-layer');menuButton.addEventListener('click',()=>{const open=!drawer.classList.contains('is-open');drawer.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open))});drawer.addEventListener('click',(event)=>{if(event.target.closest('.drawer-backdrop')){drawer.classList.remove('is-open');menuButton.setAttribute('aria-expanded','false')}})
+  </script>
+  <script src="../../../science/tag-catalog.js?v=20261130-tech-library-v2"></script>
+</body>
+</html>

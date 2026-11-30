@@ -20,6 +20,12 @@ const PUBLICATIONS = [{
   { id: 'pollination-bees', title: 'Як бджоли допомагають рослинам утворювати плоди', description: 'Просте пояснення запилення: як пилок потрапляє між квітами та чому в цій роботі важливі не лише медоносні бджоли.', category: 'Наука', categoryClass: 'category-science', publishedAt: '2026-11-28', href: './science/pollination-bees/', image: './images/pollination-bees-science.svg', imageAlt: 'Бджола відвідує квітку, а на її лапках видно пилок', tags: ['biology', 'ecology', 'nature'] },
   { id: 'sleep-and-brain', title: 'Що мозок робить, поки ми спимо?', description: 'Розбираємося, як змінюється робота мозку вночі, чому сон важливий для пам’яті та що підтримує здоровий режим.', category: 'Наука', categoryClass: 'category-science', publishedAt: '2026-11-27', href: './science/sleep-and-brain/', image: './images/sleep-brain-science.svg', imageAlt: 'Нічна ілюстрація мозку, місяця та спокійних хвиль сну', tags: ['brain', 'sleep', 'biology'] },
   { id: 'black-holes', title: 'Чорні діри: що відбувається за горизонтом подій', description: 'Пояснюємо, як утворюються чорні діри, що таке горизонт подій і як астрономи знаходять об’єкти, які не випромінюють світло.', category: 'Наука', categoryClass: 'category-science', publishedAt: '2026-11-26', href: './science/black-holes/', image: './images/black-holes-science.svg', imageAlt: 'Ілюстрація чорної діри з яскравим диском гарячого газу та викривленими зоряними променями', tags: ['space', 'physics', 'universe', 'gravity'] },
+  { id: 'how-ai-learns', title: 'Як навчається штучний інтелект: просте пояснення', description: 'Розбираємося, як алгоритм знаходить закономірності у прикладах і звідки беруться помилки.', category: 'Технології', categoryClass: 'category-technology', publishedAt: '2026-11-30', href: './technology/how-ai-learns/', image: './images/ai-learning-tech.svg', imageAlt: 'Схема навчання штучного інтелекту на прикладах і даних', tags: ["tech-technology", "tech-ai", "tech-data", "tech-software"] },
+  { id: 'https-safety', title: 'Як HTTPS захищає дані під час перегляду сайтів', description: 'Що означає замок біля адреси сайту, як шифрується з’єднання і чого HTTPS не гарантує.', category: 'Технології', categoryClass: 'category-technology', publishedAt: '2026-11-29', href: './technology/https-safety/', image: './images/https-safety-tech.svg', imageAlt: 'Зашифроване з’єднання між телефоном і вебсайтом', tags: ["tech-technology", "tech-security", "tech-internet", "tech-software"] },
+  { id: 'how-gps-works', title: 'Як GPS визначає ваше місце на карті', description: 'Як сигнали кількох супутників допомагають телефону обчислити ваше місце розташування.', category: 'Технології', categoryClass: 'category-technology', publishedAt: '2026-11-28', href: './technology/how-gps-works/', image: './images/gps-navigation-tech.svg', imageAlt: 'Телефон визначає положення за сигналами навігаційних супутників', tags: ["tech-technology", "tech-navigation", "tech-satellites", "tech-hardware"] },
+  { id: 'battery-basics', title: 'Що відбувається всередині акумулятора', description: 'Зрозуміло про анод, катод та іони: як акумулятор зберігає енергію і старіє.', category: 'Технології', categoryClass: 'category-technology', publishedAt: '2026-11-27', href: './technology/battery-basics/', image: './images/battery-energy-tech.svg', imageAlt: 'Схема руху іонів усередині акумулятора під час заряджання', tags: ["tech-technology", "tech-energy", "tech-batteries", "tech-hardware"] },
+  { id: '3d-printing', title: 'Як працює 3D-друк і що можна створити пошарово', description: 'Від цифрової моделі до готової деталі: як принтер будує об’єкт шарами.', category: 'Технології', categoryClass: 'category-technology', publishedAt: '2026-11-26', href: './technology/3d-printing/', image: './images/3d-printing-tech.svg', imageAlt: '3D-принтер створює невеликий предмет тонкими шарами', tags: ["tech-technology", "tech-manufacturing", "tech-design", "tech-hardware"] },
+
 ]
 
 function readSubscriptions() {
@@ -66,12 +72,16 @@ export default function App() {
       ? 'Чому небо блакитне: просте пояснення розсіювання світла — МурЧо'
       : route === 'science'
         ? 'Наука — цікаві пояснення від МурЧо'
-        : 'МурЧо — український розважальний портал'
+        : route === 'technology'
+          ? 'Технології — просто про цифровий світ і винаходи | МурЧо'
+          : 'МурЧо — український розважальний портал'
     const description = isArticle
       ? 'Чому небо здається блакитним? Коротко й зрозуміло пояснюємо, як сонячне світло розсіюється в атмосфері Землі.'
       : route === 'science'
         ? 'Наукові пояснення простими словами: цікаві факти про природу, космос і повсякденні явища.'
-        : 'Розважальний портал українською мовою: мініігри, вікторини, кіно та спілкування.'
+        : route === 'technology'
+          ? 'Публікації про сучасні технології, цифрову безпеку, штучний інтелект і винаходи простими словами.'
+          : 'Розважальний портал українською мовою: мініігри, вікторини, кіно та спілкування.'
     let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
     if (!meta) {
       meta = document.createElement('meta')
@@ -83,6 +93,8 @@ export default function App() {
 
   const sourcePublications = route === 'science'
     ? PUBLICATIONS.filter((publication) => publication.category === 'Наука')
+    : route === 'technology'
+      ? PUBLICATIONS.filter((publication) => publication.category === 'Технології')
     : route === 'animals'
       ? PUBLICATIONS.filter((publication) => publication.category === 'Тварини')
       : PUBLICATIONS
@@ -140,6 +152,7 @@ export default function App() {
               {publicationsOpen && (
                 <div className="menu-subitems">
                   <a href="./science/">Наука</a>
+                  <a href="./technology/">Технології</a>
                   <a href="./#animals">Тварини</a>
                 </div>
               )}
@@ -180,6 +193,11 @@ export default function App() {
         ) : route === 'science' ? (
           <section className="science-listing">
             <h1>Наука</h1>
+            {articlePreview}
+          </section>
+        ) : route === 'technology' ? (
+          <section className="science-listing">
+            <h1>Технології</h1>
             {articlePreview}
           </section>
         ) : route === 'animals' ? (

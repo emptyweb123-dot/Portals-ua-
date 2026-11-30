@@ -86,6 +86,7 @@ button:disabled { opacity: 1; }
 .publication-card-copy { display: grid; justify-items: start; gap: .35rem; }
 .publication-category { display: inline-flex; padding: .18rem .45rem; border: 1px solid #30323a; border-radius: .4rem; background: #191a20; font-size: .7rem; font-weight: 700; line-height: 1.2; }
 .category-science { color: #9cc9ff; }
+.category-technology { color: #c7a7ff; }
 .category-animals { color: #92d7b0; }
 .category-entertainment { color: #f2cf75; }
 .publication-card h2 { margin: 0; font-size: .98rem; line-height: 1.3; }

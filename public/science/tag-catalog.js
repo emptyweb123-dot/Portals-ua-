@@ -96,6 +96,62 @@
         "gravity"
       ]
     }
+    ,{
+      "id": "how-ai-learns",
+      "title": "Як навчається штучний інтелект: просте пояснення",
+      "description": "Як алгоритм знаходить закономірності у прикладах і чому іноді помиляється.",
+      "image": "../../../images/ai-learning-tech.svg",
+      "imageAlt": "Схема навчання штучного інтелекту на прикладах і даних",
+      "href": "../../how-ai-learns/",
+      "publishedAt": "2026-11-30",
+      "tags": ["tech-technology", "tech-ai", "tech-data", "tech-software"],
+      "technology": true
+    },
+    {
+      "id": "https-safety",
+      "title": "Як HTTPS захищає дані під час перегляду сайтів",
+      "description": "Що означає замок біля адреси сайту та як шифрується з’єднання.",
+      "image": "../../../images/https-safety-tech.svg",
+      "imageAlt": "Зашифроване з’єднання між телефоном і вебсайтом",
+      "href": "../../https-safety/",
+      "publishedAt": "2026-11-29",
+      "tags": ["tech-technology", "tech-security", "tech-internet", "tech-software"],
+      "technology": true
+    },
+    {
+      "id": "how-gps-works",
+      "title": "Як GPS визначає ваше місце на карті",
+      "description": "Як сигнали супутників допомагають телефону обчислити місце розташування.",
+      "image": "../../../images/gps-navigation-tech.svg",
+      "imageAlt": "Телефон отримує сигнали від навігаційних супутників",
+      "href": "../../how-gps-works/",
+      "publishedAt": "2026-11-28",
+      "tags": ["tech-technology", "tech-navigation", "tech-satellites", "tech-hardware"],
+      "technology": true
+    },
+    {
+      "id": "battery-basics",
+      "title": "Що відбувається всередині акумулятора",
+      "description": "Як хімічні процеси зберігають енергію для телефона та інших пристроїв.",
+      "image": "../../../images/battery-energy-tech.svg",
+      "imageAlt": "Схема руху іонів усередині акумулятора під час заряджання",
+      "href": "../../battery-basics/",
+      "publishedAt": "2026-11-27",
+      "tags": ["tech-technology", "tech-energy", "tech-batteries", "tech-hardware"],
+      "technology": true
+    },
+    {
+      "id": "3d-printing",
+      "title": "Як працює 3D-друк і що можна створити пошарово",
+      "description": "Як принтер створює предмети з цифрової моделі.",
+      "image": "../../../images/3d-printing-tech.svg",
+      "imageAlt": "3D-принтер створює невеликий предмет тонкими шарами",
+      "href": "../../3d-printing/",
+      "publishedAt": "2026-11-26",
+      "tags": ["tech-technology", "tech-manufacturing", "tech-design", "tech-hardware"],
+      "technology": true
+    }
+
   ]
   const matching = publications.filter((publication) => publication.tags.includes(main.dataset.tag))
 
@@ -156,7 +212,7 @@
 
     const card = document.createElement('article')
     card.className = 'tag-publication'
-    card.innerHTML = `<a class="tag-publication-main" href="${publication.href}"><span><strong>${publication.title}</strong><span>${publication.description}</span></span><img src="${publication.image}" alt="${publication.imageAlt}"></a><div class="tag-publication-actions" aria-label="Дії з публікацією"><button type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg>${stats.likes}</button><a href="${publication.href}#comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg>${stats.comments}</a><button type="button" aria-label="Поділитися" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>${stats.shares}</button></div>`
+    card.innerHTML = `<a class="tag-publication-main" href="${publication.technology ? `../../technology/${publication.id}/` : publication.href}"><span><strong>${publication.title}</strong><span>${publication.description}</span></span><img src="${publication.image}" alt="${publication.imageAlt}"></a><div class="tag-publication-actions" aria-label="Дії з публікацією"><button type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg>${stats.likes}</button><a href="${publication.href}#comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg>${stats.comments}</a><button type="button" aria-label="Поділитися" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>${stats.shares}</button></div>`
       list.append(card)
     })
   }

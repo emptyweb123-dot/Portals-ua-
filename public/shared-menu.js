@@ -12,7 +12,7 @@
       <a href="${link('')}" data-home><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11l10-8 10 8M5 10v11h5v-7h4v7h5V10"/></svg>Головна</a>
       <section class="menu-section">
         <button class="menu-section-title" aria-expanded="true">Публікації<span class="chevron is-open"></span></button>
-        <div class="menu-subitems"><a href="${link('science/')}">Наука</a><a href="${link('#animals')}">Тварини</a></div>
+        <div class="menu-subitems"><a href="${link('science/')}">Наука</a><a href="${link('technology/')}">Технології</a><a href="${link('#animals')}">Тварини</a></div>
       </section>
       <section class="menu-section">
         <button class="menu-section-title" aria-expanded="false">Розваги<span class="chevron"></span></button>

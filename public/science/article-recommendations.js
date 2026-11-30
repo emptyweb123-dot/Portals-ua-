@@ -10,9 +10,16 @@
     { id: 'pollination-bees', title: 'Як бджоли допомагають рослинам утворювати плоди', description: 'Як пилок потрапляє між квітами та чому в запиленні важливі не лише медоносні бджоли.', image: 'pollination-bees-science.svg', alt: 'Бджола запилює квітку', tags: ['biology', 'ecology', 'nature'] },
     { id: 'sleep-and-brain', title: 'Що мозок робить, поки ми спимо?', description: 'Як змінюється робота мозку вночі та чому сон важливий для пам’яті й самопочуття.', image: 'sleep-brain-science.svg', alt: 'Ілюстрація мозку під час сну', tags: ['brain', 'sleep', 'biology'] },
     { id: 'black-holes', title: 'Чорні діри: що відбувається за горизонтом подій', description: 'Як утворюються чорні діри, що таке горизонт подій і як астрономи знаходять їх.', image: 'black-holes-science.svg', alt: 'Чорна діра з диском гарячого газу', tags: ['space', 'physics', 'universe', 'gravity'] },
+    { id: 'how-ai-learns', title: 'Як навчається штучний інтелект: просте пояснення', description: 'Як алгоритм знаходить закономірності у прикладах і чому іноді помиляється.', image: 'ai-learning-tech.svg', alt: 'Схема навчання штучного інтелекту', tags: ["tech-technology", "tech-ai", "tech-data", "tech-software"] },
+    { id: 'https-safety', title: 'Як HTTPS захищає дані під час перегляду сайтів', description: 'Що означає замок біля адреси сайту та як шифрується з’єднання.', image: 'https-safety-tech.svg', alt: 'Зашифроване з’єднання', tags: ["tech-technology", "tech-security", "tech-internet", "tech-software"] },
+    { id: 'how-gps-works', title: 'Як GPS визначає ваше місце на карті', description: 'Як сигнали супутників допомагають телефону обчислити місце розташування.', image: 'gps-navigation-tech.svg', alt: 'Телефон отримує сигнали від супутників', tags: ["tech-technology", "tech-navigation", "tech-satellites", "tech-hardware"] },
+    { id: 'battery-basics', title: 'Що відбувається всередині акумулятора', description: 'Як хімічні процеси зберігають енергію для телефона та інших пристроїв.', image: 'battery-energy-tech.svg', alt: 'Схема акумулятора', tags: ["tech-technology", "tech-energy", "tech-batteries", "tech-hardware"] },
+    { id: '3d-printing', title: 'Як працює 3D-друк і що можна створити пошарово', description: 'Як принтер створює предмети з цифрової моделі.', image: '3d-printing-tech.svg', alt: '3D-принтер створює предмет шарами', tags: ["tech-technology", "tech-manufacturing", "tech-design", "tech-hardware"] },
   ]
 
+  const technologyIds = new Set(['how-ai-learns', 'https-safety', 'how-gps-works', 'battery-basics', '3d-printing'])
   const currentId = main.dataset.articleId
+  const currentIsTechnology = technologyIds.has(currentId)
   const current = articles.find((article) => article.id === currentId)
   if (!current) return
   const recommendations = articles
@@ -29,7 +36,10 @@
   for (const article of recommendations) {
     const link = document.createElement('a')
     link.className = 'article-recommendation'
-    link.href = `../${article.id}/`
+    const recommendationIsTechnology = technologyIds.has(article.id)
+    link.href = currentIsTechnology
+      ? recommendationIsTechnology ? `../${article.id}/` : `../../science/${article.id}/`
+      : recommendationIsTechnology ? `../../technology/${article.id}/` : `../${article.id}/`
     const copy = document.createElement('span')
     copy.className = 'article-recommendation-copy'
     const title = document.createElement('strong')

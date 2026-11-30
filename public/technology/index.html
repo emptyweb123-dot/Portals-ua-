@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uk-UA">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Технології — цікаві пояснення від МурЧо</title>
+  <meta name="description" content="Публікації про сучасні технології, цифрову безпеку, штучний інтелект і винаходи простими словами.">
+  <meta name="theme-color" content="#111216">
+  <link rel="stylesheet" href="../shared-header.css">
+  <style>
+    :root{color-scheme:dark;font-family:Arial,sans-serif;color:#f1eff4;background:#111216}*{box-sizing:border-box}body{margin:0;min-height:100vh}.page{width:min(100%,33rem);min-height:100vh;margin:auto;padding:calc(var(--app-header-height) + 1rem) .75rem 2rem}.page h1{margin:0 0 .65rem;padding:.6rem .75rem;border:1px solid #30323a;border-radius:.5rem;background:#191a20;text-align:center;font-size:1.05rem;line-height:1.3}.article-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:0 0 .55rem}.article-filter{min-width:0;padding:.55rem .2rem;border:1px solid #30323a;border-radius:.4rem;background:#191a20;color:#aeb4bd;font:inherit;font-size:.68rem;font-weight:600;white-space:nowrap}.article-filter[aria-pressed="true"]{border-color:#566071;background:#292b32;color:#f1eff4}.article-filter:disabled{opacity:.55}.article-list{display:grid}.article-row{display:flex;min-height:10.5rem;flex-direction:column;padding:.85rem .4rem .7rem;border-bottom:1px solid #30323a}.article-link{display:grid;grid-template-columns:minmax(0,1fr) 6rem;gap:.75rem;align-items:start;color:inherit;text-decoration:none}.article-copy{display:grid;gap:.35rem}.article-link h2{margin:0;font-size:.98rem;line-height:1.3;font-weight:700}.article-description{margin:0;color:#aeb4bd;font-size:.84rem;line-height:1.45}.article-link img{display:block;width:6rem;height:6rem;object-fit:cover;border-radius:.65rem;background:#111b38}.article-link:active h2{color:#b9d7ff}.article-actions{display:flex;align-items:center;gap:1.65rem;margin-top:auto;padding-top:.9rem}.social-action{display:inline-flex;align-items:center;gap:.35rem;padding:.1rem 0;border:0;background:transparent;color:#aeb4bd;font:inherit;font-size:.8rem;line-height:1;text-decoration:none}.social-action svg{width:1.15rem;height:1.15rem;flex:none}.social-action:disabled{opacity:1;cursor:default}.drawer-layer{display:none}.drawer-layer.is-open{display:block}
+  </style>
+</head>
+<body>
+  <header class="top-navigation">
+    <button class="menu-button" aria-label="Відкрити меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="brand" href="../"><span class="blue">Мур</span><span class="yellow">Чо</span></a>
+    <nav class="top-actions" aria-label="Навігація">
+      <button aria-label="Пошук"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg></button>
+      <button aria-label="Створити допис"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></button>
+      <button aria-label="Сповіщення"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+      <button class="top-profile" aria-label="Профіль"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 22v-2a8 8 0 0 1 16 0v2"/></svg></button>
+    </nav>
+  </header>
+  <div class="drawer-layer">
+    <button class="drawer-backdrop" aria-label="Закрити меню"></button>
+    <nav class="side-menu" aria-label="Основне меню">
+      <a href="../"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11l10-8 10 8M5 10v11h5v-7h4v7h5V10"/></svg>Головна</a>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="true">Публікації<span class="chevron is-open"></span></button><div class="menu-subitems"><a href="../science/">Наука</a><a href="./" aria-current="page">Технології</a><a href="../#animals">Тварини</a></div></section>
+      <section class="menu-section"><button class="menu-section-title" aria-expanded="false">Розваги<span class="chevron"></span></button><div class="menu-subitems" hidden><a href="../quizzes/">Квізи</a><a href="../tests/">Тести</a></div></section>
+    </nav>
+  </div>
+  <main class="page">
+    <h1>Технології</h1>
+    <section class="article-list" aria-label="Статті про технології">
+            <article class="article-row" data-article-id="how-ai-learns" data-published="2026-11-30" data-likes="0">
+        <a class="article-link" href="./how-ai-learns/">
+          <span class="article-copy"><h2>Як навчається штучний інтелект: просте пояснення</h2><span class="article-description">Розбираємося, як алгоритм знаходить закономірності у прикладах, чому його навчають на даних і звідки беруться помилки.</span></span>
+          <img src="../images/ai-learning-tech.svg" alt="Схема навчання штучного інтелекту на прикладах і даних">
+        </a>
+        <div class="article-actions" aria-label="Дії з публікацією">
+          <button class="social-action like-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <a class="social-action" href="./how-ai-learns/#comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
+          <button class="social-action" type="button" aria-label="Поділитися" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>
+            <article class="article-row" data-article-id="https-safety" data-published="2026-11-29" data-likes="0">
+        <a class="article-link" href="./https-safety/">
+          <span class="article-copy"><h2>Як HTTPS захищає дані під час перегляду сайтів</h2><span class="article-description">Пояснюємо, що означає замок біля адреси сайту, як шифрується з’єднання і чого HTTPS сам по собі не гарантує.</span></span>
+          <img src="../images/https-safety-tech.svg" alt="Зашифроване з’єднання між телефоном і вебсайтом">
+        </a>
+        <div class="article-actions" aria-label="Дії з публікацією">
+          <button class="social-action like-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <a class="social-action" href="./https-safety/#comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
+          <button class="social-action" type="button" aria-label="Поділитися" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>
+            <article class="article-row" data-article-id="how-gps-works" data-published="2026-11-28" data-likes="0">
+        <a class="article-link" href="./how-gps-works/">
+          <span class="article-copy"><h2>Як GPS визначає ваше місце на карті</h2><span class="article-description">Кілька супутників передають сигнали, за якими телефон обчислює відстань і знаходить приблизне місце розташування.</span></span>
+          <img src="../images/gps-navigation-tech.svg" alt="Телефон визначає положення за сигналами навігаційних супутників">
+        </a>
+        <div class="article-actions" aria-label="Дії з публікацією">
+          <button class="social-action like-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <a class="social-action" href="./how-gps-works/#comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
+          <button class="social-action" type="button" aria-label="Поділитися" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>
+            <article class="article-row" data-article-id="battery-basics" data-published="2026-11-27" data-likes="0">
+        <a class="article-link" href="./battery-basics/">
+          <span class="article-copy"><h2>Що відбувається всередині акумулятора</h2><span class="article-description">Зрозуміло про анод, катод та іони: як акумулятор зберігає енергію і чому з часом його місткість зменшується.</span></span>
+          <img src="../images/battery-energy-tech.svg" alt="Схема руху іонів усередині акумулятора під час заряджання">
+        </a>
+        <div class="article-actions" aria-label="Дії з публікацією">
+          <button class="social-action like-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <a class="social-action" href="./battery-basics/#comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
+          <button class="social-action" type="button" aria-label="Поділитися" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>
+            <article class="article-row" data-article-id="3d-printing" data-published="2026-11-26" data-likes="0">
+        <a class="article-link" href="./3d-printing/">
+          <span class="article-copy"><h2>Як працює 3D-друк і що можна створити пошарово</h2><span class="article-description">Від цифрової моделі до готової деталі: розповідаємо, як принтер будує об’єкт шарами та для чого використовують цю технологію.</span></span>
+          <img src="../images/3d-printing-tech.svg" alt="3D-принтер створює невеликий предмет тонкими шарами">
+        </a>
+        <div class="article-actions" aria-label="Дії з публікацією">
+          <button class="social-action like-action" type="button" aria-label="Вподобати" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 8.8 2.1Z"/></svg><span data-stat="likes">0</span></button>
+          <a class="social-action" href="./3d-printing/#comments" aria-label="Коментарі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.4a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.95L3 20l1.25-4.35A8.5 8.5 0 1 1 20.5 11.4Z"/></svg><span data-stat="comments">0</span></a>
+          <button class="social-action" type="button" aria-label="Поділитися" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-stat="shares">0</span></button>
+        </div>
+      </article>
+      
+      
+      
+      
+      
+    </section>
+  </main>
+  <script>
+    const menuButton=document.querySelector('.menu-button'),drawer=document.querySelector('.drawer-layer');const toggle=(open)=>{drawer.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open))};menuButton.addEventListener('click',()=>toggle(!drawer.classList.contains('is-open')));drawer.querySelector('.drawer-backdrop').addEventListener('click',()=>toggle(false));drawer.querySelectorAll('.menu-section-title').forEach((button)=>button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.nextElementSibling.hidden=!open;button.querySelector('.chevron').classList.toggle('is-open',open)}));
+    document.querySelectorAll('.article-row[data-article-id]').forEach((article)=>{try{const stats=JSON.parse(localStorage.getItem(`murcho-article-engagement:${article.dataset.articleId}`)||'{}');for(const key of ['likes','comments','shares'])article.querySelector(`[data-stat="${key}"]`).textContent=String(Number.isSafeInteger(stats[key])&&stats[key]>0?stats[key]:0);article.dataset.likes=String(Number.isSafeInteger(stats.likes)&&stats.likes>0?stats.likes:0)}catch{}});
+    const articleList=document.querySelector('.article-list');[...articleList.querySelectorAll('.article-row')].sort((a,b)=>b.dataset.published.localeCompare(a.dataset.published)).forEach((item)=>articleList.append(item));
+  </script>
+</body>
+</html>
