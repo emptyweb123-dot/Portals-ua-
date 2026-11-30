@@ -11,7 +11,7 @@
     <nav class="side-menu" aria-label="Основне меню">
       <a href="${link('')}" data-home><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11l10-8 10 8M5 10v11h5v-7h4v7h5V10"/></svg>Головна</a>
       <a href="${link('daily/')}" data-daily><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg>На кожен день</a>
-      <a href="${link('calculators/')}" data-calculators><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 6.5h8v3H8zM8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg>Калькулятори</a>
+      <a href="${link('calculators/index.html')}" data-calculators><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 6.5h8v3H8zM8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg>Калькулятори</a>
       <section class="menu-section">
         <button class="menu-section-title" aria-expanded="true">Публікації<span class="chevron is-open"></span></button>
         <div class="menu-subitems"><a href="${link('science/')}">Наука</a><a href="${link('technology/')}">Технології</a><a href="${link('#animals')}">Тварини</a></div>
